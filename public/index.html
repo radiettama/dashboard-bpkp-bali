@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konten Lokal Pengawasan Pemda se-Bali - Perwakilan BPKP Provinsi Bali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #F4F9FC;
+            color: #1E293B;
+        }
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7dd3fc;
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #C85A53 0%, #B84A43 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #B84A43 !important;
+            box-shadow: 0 3px 8px rgba(200, 90, 83, 0.25);
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #334155;
+            border-color: #BAE6FD;
+        }
+        .tab-inactive:hover {
+            background-color: #F0F9FF;
+            color: #0284C7;
+            border-color: #7DD3FC;
+        }
+        .admin-subtab-active {
+            background-color: #0284C7;
+            color: #FFFFFF;
+            border-color: #0284C7;
+        }
+        .admin-subtab-inactive {
+            background-color: #FFFFFF;
+            color: #475569;
+            border-color: #CBD5E1;
+        }
+        .admin-subtab-inactive:hover {
+            background-color: #F0F9FF;
+            color: #0284C7;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER UTAMA -->
+    <header class="bg-gradient-to-r from-[#B84A43] via-[#7A718B] to-[#0284C7] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Logo & Judul -->
+            <div class="flex items-center gap-3.5 w-full md:w-auto">
+                <div id="header-logo-container" class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-md border-2 border-[#C85A53] overflow-hidden p-1">
+                    <img id="header-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Logo_BPKP.svg/240px-Logo_BPKP.svg.png" alt="Logo BPKP" referrerpolicy="no-referrer" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').style.display='flex';" class="w-full h-full object-contain">
+                    <div id="header-logo-fallback" style="display:none" class="w-full h-full items-center justify-center">
+                        <span class="text-[#B84A43] font-extrabold text-sm tracking-tight">BPKP</span>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug drop-shadow-sm">
+                        Konten Lokal Pengawasan Pemda se-Bali
+                    </h1>
+                    <p class="text-xs text-sky-100 hidden sm:block">Perwakilan BPKP Provinsi Bali • Sistem Informasi Eksekutif Pengawasan Daerah</p>
+                </div>
+            </div>
+
+            <!-- Filter Wilayah & Tombol Halaman Admin -->
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+                <div class="flex items-center gap-2.5 bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-lg border border-sky-200/40 flex-grow md:flex-grow-0 justify-between">
+                    <label for="wilayahFilter" class="text-xs sm:text-sm font-semibold text-white whitespace-nowrap">Filter Wilayah:</label>
+                    <select id="wilayahFilter" onchange="renderAll()" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] cursor-pointer w-full sm:w-52 shadow-sm">
+                        <option value="ALL">Semua Wilayah (10 Pemda)</option>
+                        <option value="PROV">Provinsi Bali</option>
+                        <option value="DPS">Kota Denpasar</option>
+                        <option value="BDG">Kabupaten Badung</option>
+                        <option value="GYR">Kabupaten Gianyar</option>
+                        <option value="TBN">Kabupaten Tabanan</option>
+                        <option value="BLL">Kabupaten Buleleng</option>
+                        <option value="KLK">Kabupaten Klungkung</option>
+                        <option value="BGL">Kabupaten Bangli</option>
+                        <option value="KRA">Kabupaten Karangasem</option>
+                        <option value="JBR">Kabupaten Jembrana</option>
+                    </select>
+                </div>
+
+                <!-- Tombol Halaman Admin -->
+                <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 bg-[#9F3A34] hover:bg-[#8A2E29] text-white border border-white/30 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Halaman Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGASI 4 TAB INTERAKTIF -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5" id="tabContainer">
+                <button type="button" onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn tab-active px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
+                    1. Profil Pejabat, BUMD & Tata Kelola
+                </button>
+                <button type="button" onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn tab-inactive px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
+                    2. Ringkasan & Tata Kelola
+                </button>
+                <button type="button" onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn tab-inactive px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
+                    3. Statistik Makro & Kesejahteraan
+                </button>
+                <button type="button" onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn tab-inactive px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
+                    4. Keuangan Daerah & Isu Strategis
+                </button>
+            </div>
+            <div id="storage-status-pill" class="text-[11px] font-medium text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-sky-200/80 shadow-2xs">
+                Penyimpanan: Memuat...
+            </div>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow w-full">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PROFIL PEJABAT, BUMD & TATA KELOLA                 -->
+        <!-- ========================================================= -->
+        <section id="tab1" class="tab-content space-y-5">
+            <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-sky-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-800">Profil Pimpinan Daerah, BUMD & Capaian Tata Kelola (APIP/SPIP)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Menampilkan foto & profil Kepala Daerah, Wakil, Sekda, Inspektur, BUMD binaan, serta matriks Opini BPK, SAKIP, APIP, dan SPIP per Pemda se-Bali</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD] shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-[#C85A53]"></span>
+                    <span id="profil-count-badge">10 Entitas Pemda Bali</span>
+                </span>
+            </div>
+
+            <!-- Grid Kartu Profil Detail per Pemda -->
+            <div id="profil-pemda-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+            <!-- Tabel Rekap Matriks Tata Kelola & APIP/SPIP Terintegrasi -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">Tabel Komparasi Tata Kelola & Kapabilitas APIP/SPIP</h3>
+                        <p class="text-xs text-slate-500">Rekapitulasi Opini BPK, Nilai & Predikat SAKIP, Level APIP, Maturitas SPIP, dan Indeks MCP KPK</p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]">
+                        Data Terintegrasi
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#F0F9FF] border-y border-[#BAE6FD] text-[11px] font-bold text-[#0369A1] uppercase tracking-wider">
+                                <th class="py-3 px-4">No</th>
+                                <th class="py-3 px-4">Pemerintah Daerah</th>
+                                <th class="py-3 px-4 text-center">Opini BPK</th>
+                                <th class="py-3 px-4 text-center">Nilai & Predikat SAKIP</th>
+                                <th class="py-3 px-4 text-center">Kapabilitas APIP</th>
+                                <th class="py-3 px-4 text-center">Maturitas SPIP</th>
+                                <th class="py-3 px-4 text-center">Indeks MCP KPK</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-tatakelola" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: RINGKASAN & TATA KELOLA                            -->
+        <!-- ========================================================= -->
+        <section id="tab2" class="tab-content hidden space-y-5">
+            <!-- BARIS 1: 4 Kartu KPI -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80 border-t-4 border-t-[#0EA5E9] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="kpi1-label">CAKUPAN WILKER</span>
+                        <span class="w-7 h-7 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                        </span>
+                    </div>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-800" id="kpi1-val">10 Pemda</span>
+                    </div>
+                    <span class="text-xs font-semibold text-[#0284C7]" id="kpi1-sub">100% Opini WTP (TA 2025)</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD] border-t-4 border-t-[#C85A53] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="kpi2-label">RATA-RATA NILAI SAKIP</span>
+                        <span class="w-7 h-7 rounded-lg bg-[#FCEAE8] text-[#B84A43] flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </span>
+                    </div>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#B84A43]" id="kpi2-val">72,45</span>
+                    </div>
+                    <span class="text-xs font-medium text-slate-600" id="kpi2-sub">1 Pemda Predikat A • 7 BB • 2 B</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80 border-t-4 border-t-[#38BDF8] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="kpi3-label">KEMISKINAN & IPM (2026)</span>
+                        <span class="w-7 h-7 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </span>
+                    </div>
+                    <div class="my-2 flex items-baseline gap-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-800" id="kpi3-val1">3,80%</span>
+                        <span class="text-sky-300 text-xl font-light">|</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#0284C7]" id="kpi3-val2">78,25</span>
+                    </div>
+                    <span class="text-xs font-semibold text-[#0284C7]" id="kpi3-sub">Kemiskinan turun -0,12% • IPM naik +0,65</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD] border-t-4 border-t-[#C85A53] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="kpi4-label">PDRB & PERTUMBUHAN</span>
+                        <span class="w-7 h-7 rounded-lg bg-[#FCEAE8] text-[#B84A43] flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        </span>
+                    </div>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-800" id="kpi4-val">Rp 298,45 T</span>
+                    </div>
+                    <span class="text-xs font-semibold text-[#B84A43]" id="kpi4-sub">Laju Pertumbuhan: 5,48%</span>
+                </div>
+            </div>
+
+            <!-- BARIS 2: POSTUR TATA KELOLA WILAYAH BALI -->
+            <div class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-sky-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800" id="postur-title">Postur Tata Kelola Wilayah Bali</h3>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E0F2FE] text-[#0284C7]">
+                                Klik baris untuk rincian Pemda
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5" id="postur-sub">Agregat 10 Pemda • Klik pada setiap indikator untuk melihat daftar Pemda yang telah tercapai maupun dalam proses</p>
+                    </div>
+                    <div class="text-xs text-slate-400 font-medium" id="postur-updated">
+                        Update: Nov 2026 • BPKP Prov. Bali
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="postur-list">
+                    <button type="button" onclick="openPosturDetail('wtp')" class="group text-left w-full bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#BAE6FD] hover:border-[#38BDF8] rounded-xl px-4 py-4 flex items-center justify-between transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white text-[#0284C7] border border-[#BAE6FD] flex items-center justify-center shrink-0 font-bold text-xs shadow-2xs">BPK</span>
+                            <div>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#0369A1] transition">Opini LKPD BPK: WTP</span>
+                                <span class="block text-[11px] text-slate-500">Target: Opini Wajar Tanpa Pengecualian</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-[#0284C7] bg-white px-3 py-1 rounded-lg border border-[#BAE6FD]" id="postur-wtp">10 / 10 (100%)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#0284C7] transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openPosturDetail('sakip')" class="group text-left w-full bg-[#FDF2F2] hover:bg-[#FCE8E8] border border-[#F5D0CD] hover:border-[#D96B64] rounded-xl px-4 py-4 flex items-center justify-between transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white text-[#C85A53] border border-[#F5D0CD] flex items-center justify-center shrink-0 font-bold text-xs shadow-2xs">SAKIP</span>
+                            <div>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#9F3A34] transition">Predikat SAKIP A / BB / B</span>
+                                <span class="block text-[11px] text-slate-500">Target Tercapai: Predikat Minimal BB</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-[#C85A53] bg-white px-3 py-1 rounded-lg border border-[#F5D0CD]" id="postur-sakip">1 A • 7 BB • 2 B</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#C85A53] transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openPosturDetail('apip')" class="group text-left w-full bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#BAE6FD] hover:border-[#38BDF8] rounded-xl px-4 py-4 flex items-center justify-between transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white text-[#0284C7] border border-[#BAE6FD] flex items-center justify-center shrink-0 font-bold text-xs shadow-2xs">APIP</span>
+                            <div>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#0369A1] transition">Kapabilitas APIP Level 3 / 2</span>
+                                <span class="block text-[11px] text-slate-500">Target Tercapai: Kapabilitas Level 3 (Delivered)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-[#0284C7] bg-white px-3 py-1 rounded-lg border border-[#BAE6FD]" id="postur-apip">7 Lvl 3 • 3 Lvl 2</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#0284C7] transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="openPosturDetail('spip')" class="group text-left w-full bg-[#FDF2F2] hover:bg-[#FCE8E8] border border-[#F5D0CD] hover:border-[#D96B64] rounded-xl px-4 py-4 flex items-center justify-between transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white text-[#C85A53] border border-[#F5D0CD] flex items-center justify-center shrink-0 font-bold text-xs shadow-2xs">SPIP</span>
+                            <div>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#9F3A34] transition">Maturitas SPIP Terintegrasi</span>
+                                <span class="block text-[11px] text-slate-500">Target Tercapai: Maturitas Level 3 (Terdefinisi)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-[#C85A53] bg-white px-3 py-1 rounded-lg border border-[#F5D0CD]" id="postur-spip">9 Lvl 3 • 1 Lvl 2</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#C85A53] transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- PANEL RINCIAN INTERAKTIF -->
+                <div id="postur-detail-panel" class="hidden mt-6 pt-5 border-t border-slate-200 transition-all">
+                    <div class="bg-slate-50/80 rounded-xl p-4 sm:p-5 border border-sky-200">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span id="detail-badge-tema" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-[#E0F2FE] text-[#0284C7]">INDIKATOR</span>
+                                    <h4 id="detail-title" class="text-sm sm:text-base font-bold text-slate-800">Rincian Capaian Pemda</h4>
+                                </div>
+                                <p id="detail-desc" class="text-xs text-slate-500 mt-1">Daftar entitas Pemda se-Provinsi Bali berdasarkan status capaian target.</p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="inline-flex rounded-lg bg-white p-1 border border-slate-200 shadow-2xs" role="group">
+                                    <button type="button" onclick="filterPosturStatus('ALL')" id="filter-status-ALL" class="px-3 py-1 rounded-md text-xs font-semibold bg-[#0284C7] text-white transition cursor-pointer">
+                                        Semua
+                                    </button>
+                                    <button type="button" onclick="filterPosturStatus('TERCAPAI')" id="filter-status-TERCAPAI" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                                        Tercapai (<span id="count-tercapai">0</span>)
+                                    </button>
+                                    <button type="button" onclick="filterPosturStatus('BELUM')" id="filter-status-BELUM" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                                        Belum / Proses (<span id="count-belum">0</span>)
+                                    </button>
+                                </div>
+                                <button type="button" onclick="closePosturDetail()" class="p-1.5 rounded-lg bg-white hover:bg-[#FDF2F2] text-slate-500 hover:text-[#C85A53] border border-slate-200 transition cursor-pointer" title="Tutup Rincian">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="detail-pemda-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: STATISTIK MAKRO & KESEJAHTERAAN                    -->
+        <!-- ========================================================= -->
+        <section id="tab3" class="tab-content hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD]">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800">Tingkat Kemiskinan per Kabupaten/Kota (%)</h3>
+                    <p class="text-xs text-slate-500 mb-3">Sumber: BPS Provinsi Bali (Maret 2026)</p>
+                    <div class="h-64">
+                        <canvas id="kemiskinanChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800">Indeks Pembangunan Manusia (IPM) per Wilayah</h3>
+                    <p class="text-xs text-slate-500 mb-3">Sumber: BPS Provinsi Bali (2026)</p>
+                    <div class="h-64">
+                        <canvas id="ipmChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                <h3 class="text-base font-bold text-slate-800 mb-1">Indikator Makro Ekonomi & Kesejahteraan Rakyat</h3>
+                <p class="text-xs text-slate-500 mb-4">PDRB ADHB, Laju Pertumbuhan Ekonomi, Tingkat Pengangguran Terbuka (TPT), dan Gini Ratio</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#F0F9FF] border-y border-[#BAE6FD] text-[11px] font-bold text-[#0369A1] uppercase">
+                                <th class="py-3 px-4">Wilayah</th>
+                                <th class="py-3 px-4 text-right">PDRB ADHB (Rp Triliun)</th>
+                                <th class="py-3 px-4 text-center">Pertumbuhan (%)</th>
+                                <th class="py-3 px-4 text-center">Kemiskinan (%)</th>
+                                <th class="py-3 px-4 text-center">IPM</th>
+                                <th class="py-3 px-4 text-center">TPT (%)</th>
+                                <th class="py-3 px-4 text-center">Gini Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-makro" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KEUANGAN DAERAH & ISU STRATEGIS                    -->
+        <!-- ========================================================= -->
+        <section id="tab4" class="tab-content hidden space-y-5">
+            <!-- Postur APBD -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">Ringkasan Postur APBD Tahun Anggaran 2026</h3>
+                        <p class="text-xs text-slate-500">Perbandingan Pendapatan Daerah, PAD, Transfer ke Daerah (TKD), Belanja Daerah, dan Belanja Modal (dalam Miliar Rupiah)</p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD]">
+                        Satuan: Rp Miliar
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#F0F9FF] border-y border-[#BAE6FD] text-[11px] font-bold text-[#0369A1] uppercase">
+                                <th class="py-3 px-4">Pemerintah Daerah</th>
+                                <th class="py-3 px-4 text-right">Pendapatan Daerah</th>
+                                <th class="py-3 px-4 text-right">PAD</th>
+                                <th class="py-3 px-4 text-right">Transfer (TKD)</th>
+                                <th class="py-3 px-4 text-right">Belanja Daerah</th>
+                                <th class="py-3 px-4 text-right">Belanja Modal</th>
+                                <th class="py-3 px-4 text-center">Rasio Kemandirian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-apbd" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Isu Strategis Pengawasan -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">Fokus & Isu Strategis Pengawasan BPKP Provinsi Bali</h3>
+                        <p class="text-xs text-slate-500">Prioritas pengawasan pembangunan daerah dan peningkatan akuntabilitas keuangan daerah</p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#0284C7]">
+                        Agenda Pengawasan
+                    </span>
+                </div>
+                <div id="isu-strategis-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-sky-200/80 mt-8 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>© 2026 Perwakilan BPKP Provinsi Bali • Konten Lokal Pengawasan Pemda se-Bali</span>
+            <span>Auto-Save aktif ke <strong>Server (Cloudflare KV / PHP) & Browser</strong> • Gunakan <strong>Salin Kode Embed</strong> / <strong>Unduh HTML</strong> untuk publikasi</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL HALAMAN ADMIN TERPADU (CRUD + LOGO + PERSISTENCE)   -->
+    <!-- ========================================================= -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-sky-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Header Modal Admin -->
+            <div class="bg-gradient-to-r from-[#B84A43] to-[#0284C7] text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold">Halaman Admin — Pengelolaan Konten Dashboard BPKP Bali</h2>
+                    <p class="text-xs text-sky-100">Tambah, Edit, dan Hapus data Pemda, BUMD, Isu Strategis, Foto & Logo Header secara langsung.</p>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <!-- Layar Login PIN Admin -->
+            <div id="admin-login-screen" class="p-8 flex flex-col items-center justify-center text-center space-y-4 my-auto">
+                <div class="w-14 h-14 rounded-2xl bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD] flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-slate-800">Autentikasi Halaman Admin</h3>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan PIN Admin untuk mengelola data dashboard (PIN default: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">bpkp2026</code>)</p>
+                </div>
+                <div class="w-full max-w-xs space-y-3">
+                    <input type="password" id="admin-pin-input" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="Masukkan PIN Admin..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0284C7] text-center font-semibold tracking-wider">
+                    <p id="admin-pin-error" class="hidden text-xs font-semibold text-[#C85A53]">PIN salah. Silakan coba lagi.</p>
+                    <button type="button" onclick="verifyAdminPin()" class="w-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm py-2.5 rounded-lg shadow-sm transition cursor-pointer">
+                        Masuk ke Panel Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Utama Panel Admin (Setelah Login) -->
+            <div id="admin-panel-content" class="hidden flex-col flex-grow overflow-hidden">
+                <!-- Navigasi Sub-Tab Admin -->
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="switchAdminTab('adm-tab1')" id="btn-adm-tab1" class="admin-subtab-active px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            A. Profil Pejabat, Foto & BUMD
+                        </button>
+                        <button type="button" onclick="switchAdminTab('adm-tab2')" id="btn-adm-tab2" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            B. Tata Kelola & Ringkasan KPI
+                        </button>
+                        <button type="button" onclick="switchAdminTab('adm-tab3')" id="btn-adm-tab3" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            C. Statistik Makro & Kesejahteraan
+                        </button>
+                        <button type="button" onclick="switchAdminTab('adm-tab4')" id="btn-adm-tab4" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            D. Keuangan APBD & Isu Strategis
+                        </button>
+                        <button type="button" onclick="switchAdminTab('adm-tab5')" id="btn-adm-tab5" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            E. Pengaturan, Backup & Embed
+                        </button>
+                    </div>
+
+                    <!-- Pemilih Pemda + Tambah/Hapus Pemda untuk Tab A-D -->
+                    <div id="admin-pemda-selector-wrap" class="flex flex-wrap items-center gap-1.5">
+                        <label for="adminPemdaSelect" class="text-xs font-bold text-slate-600">Pilih Pemda:</label>
+                        <select id="adminPemdaSelect" onchange="loadAdminPemdaForm()" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"></select>
+                        <button type="button" onclick="toggleNewPemdaForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="Tambah Entitas Pemda Baru">
+                            + Pemda
+                        </button>
+                        <button type="button" onclick="requestDeletePemdaConfirmation()" class="bg-[#FDF2F2] hover:bg-[#FCE8E8] text-[#C85A53] border border-[#F5D0CD] px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="Hapus Pemda Terpilih">
+                            Hapus Pemda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Tambah Pemda Baru (Inline) -->
+                <div id="admin-new-pemda-bar" class="hidden bg-emerald-50 border-b border-emerald-200 px-5 py-3 flex flex-wrap items-center gap-2 shrink-0">
+                    <span class="text-xs font-bold text-emerald-900">Tambah Pemda Baru:</span>
+                    <input type="text" id="new-pemda-id" maxlength="6" placeholder="Kode (misal: BALI2)" class="bg-white border border-emerald-300 rounded-lg px-2.5 py-1 text-xs font-bold uppercase w-32">
+                    <input type="text" id="new-pemda-nama" placeholder="Nama Pemerintah Daerah (misal: Pemerintah Kabupaten ...)" class="bg-white border border-emerald-300 rounded-lg px-2.5 py-1 text-xs flex-grow min-w-[200px]">
+                    <button type="button" onclick="executeAddNewPemda()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Simpan Pemda</button>
+                    <button type="button" onclick="toggleNewPemdaForm(false)" class="bg-white border border-slate-300 text-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">Batal</button>
+                </div>
+
+                <!-- Bar Konfirmasi Hapus Pemda (Inline) -->
+                <div id="admin-delete-pemda-bar" class="hidden bg-red-50 border-b border-red-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <span id="delete-pemda-msg" class="text-xs font-bold text-[#9F3A34]">Yakin ingin menghapus Pemda ini dari dashboard?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="executeDeleteSelectedPemda()" class="bg-[#C85A53] hover:bg-[#B84A43] text-white px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">Ya, Hapus Pemda</button>
+                        <button type="button" onclick="document.getElementById('admin-delete-pemda-bar').classList.add('hidden')" class="bg-white border border-slate-300 text-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">Batal</button>
+                    </div>
+                </div>
+
+                <!-- Area Scroll Form Admin -->
+                <div class="p-5 overflow-y-auto flex-grow space-y-5">
+                    
+                    <!-- SUB-TAB A: PROFIL PEJABAT, FOTO & BUMD -->
+                    <div id="adm-tab1" class="admin-section space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#F0F9FF] p-4 rounded-xl border border-[#BAE6FD]">
+                            <div class="flex flex-col items-center justify-center text-center space-y-2">
+                                <div id="adm-foto-preview" class="w-24 h-24 rounded-full bg-white border-2 border-[#0284C7] overflow-hidden flex items-center justify-center text-lg font-extrabold text-[#0284C7] shadow-sm">
+                                    KD
+                                </div>
+                                <label class="inline-flex items-center gap-1.5 bg-white hover:bg-sky-50 text-[#0284C7] border border-[#7DD3FC] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-2xs">
+                                    <span>Unggah File Foto</span>
+                                    <input type="file" accept="image/*" onchange="handleAdminPhotoUpload(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="clearAdminPhoto()" class="text-[11px] text-[#C85A53] hover:underline font-semibold cursor-pointer">Hapus Foto</button>
+                            </div>
+                            <div class="md:col-span-2 space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Kepala Daerah (Opsional jika tidak unggah file)</label>
+                                    <input type="text" id="adm-foto-url" oninput="updateAdminPhotoPreviewFromUrl(); autoSaveDraftFromForm();" placeholder="https://..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                    <p class="text-[11px] text-slate-500 mt-1">Foto unggahan otomatis dikompres & langsung tersimpan (auto-save).</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan Kepala Daerah</label>
+                                        <input type="text" id="adm-jabatan-kepala" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Daerah</label>
+                                        <input type="text" id="adm-nama-kepala" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Wakil Kepala Daerah</label>
+                                <input type="text" id="adm-wakil" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Sekretaris Daerah (Sekda)</label>
+                                <input type="text" id="adm-sekda" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Inspektur Daerah</label>
+                                <input type="text" id="adm-inspektur" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                        </div>
+
+                        <!-- Pengelola Daftar BUMD -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Daftar BUMD Binaan Pemda Terpilih</h4>
+                                <button type="button" onclick="addAdminBumdRow(); autoSaveDraftFromForm();" class="bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah BUMD</button>
+                            </div>
+                            <div id="adm-bumd-list" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-TAB B: TATA KELOLA & RINGKASAN KPI -->
+                    <div id="adm-tab2" class="admin-section hidden space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Indikator Tata Kelola Pemda Terpilih (Tab 1 & Tab 2)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Opini LKPD BPK</label>
+                                    <select id="adm-opini" onchange="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                        <option value="WTP">WTP</option>
+                                        <option value="WDP">WDP</option>
+                                        <option value="TMP">TMP</option>
+                                        <option value="TW">TW</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nilai SAKIP</label>
+                                    <input type="number" step="0.01" id="adm-sakip-nilai" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Predikat SAKIP</label>
+                                    <select id="adm-sakip-predikat" onchange="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                        <option value="AA">AA</option>
+                                        <option value="A">A</option>
+                                        <option value="BB">BB</option>
+                                        <option value="B">B</option>
+                                        <option value="CC">CC</option>
+                                        <option value="C">C</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Kapabilitas APIP (Level)</label>
+                                    <select id="adm-apip" onchange="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                        <option value="3">Level 3</option>
+                                        <option value="2">Level 2</option>
+                                        <option value="1">Level 1</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Maturitas SPIP (Level)</label>
+                                    <select id="adm-spip" onchange="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                        <option value="3">Level 3</option>
+                                        <option value="2">Level 2</option>
+                                        <option value="1">Level 1</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Indeks MCP KPK (%)</label>
+                                    <input type="number" step="0.01" id="adm-mcp" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FDF2F2] p-4 rounded-xl border border-[#F5D0CD] space-y-3">
+                            <h4 class="text-xs font-bold text-[#9F3A34] uppercase tracking-wider">Keterangan Ringkasan & Label Update (Tab 2)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Sub-teks KPI Kemiskinan & IPM (Mode Semua Wilayah)</label>
+                                    <input type="text" id="adm-kpi3-sub" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Teks Tanggal Update Postur Tata Kelola</label>
+                                    <input type="text" id="adm-postur-updated" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-TAB C: STATISTIK MAKRO & KESEJAHTERAAN -->
+                    <div id="adm-tab3" class="admin-section hidden space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Data Statistik Makro Ekonomi & Kesejahteraan Pemda Terpilih (Tab 3)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">PDRB ADHB (Rp Triliun)</label>
+                                    <input type="number" step="0.01" id="adm-pdrb" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Laju Pertumbuhan Ekonomi (%)</label>
+                                    <input type="number" step="0.01" id="adm-pertumbuhan" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tingkat Kemiskinan (%)</label>
+                                    <input type="number" step="0.01" id="adm-kemiskinan" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Indeks Pembangunan Manusia (IPM)</label>
+                                    <input type="number" step="0.01" id="adm-ipm" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tingkat Pengangguran Terbuka / TPT (%)</label>
+                                    <input type="number" step="0.01" id="adm-tpt" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Gini Ratio</label>
+                                    <input type="number" step="0.001" id="adm-gini" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-TAB D: KEUANGAN APBD & ISU STRATEGIS -->
+                    <div id="adm-tab4" class="admin-section hidden space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Postur APBD Pemda Terpilih dalam Rp Miliar (Tab 4)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pendapatan Daerah (Rp Miliar)</label>
+                                    <input type="number" step="0.01" id="adm-pendapatan" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">PAD (Rp Miliar)</label>
+                                    <input type="number" step="0.01" id="adm-pad" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Transfer ke Daerah / TKD (Rp Miliar)</label>
+                                    <input type="number" step="0.01" id="adm-tkd" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Belanja Daerah (Rp Miliar)</label>
+                                    <input type="number" step="0.01" id="adm-belanja" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Belanja Modal (Rp Miliar)</label>
+                                    <input type="number" step="0.01" id="adm-belanja-modal" oninput="autoSaveDraftFromForm()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengelola Isu Strategis -->
+                        <div class="bg-[#F0F9FF] p-4 rounded-xl border border-[#BAE6FD] space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold text-[#0369A1] uppercase tracking-wider">Daftar Isu Strategis Pengawasan (Global / Per Wilayah)</h4>
+                                <button type="button" onclick="addAdminIsuRow(); autoSaveDraftFromForm();" class="bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Isu Strategis</button>
+                            </div>
+                            <div id="adm-isu-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-TAB E: PENGATURAN LOGO, PIN, BACKUP & EMBED -->
+                    <div id="adm-tab5" class="admin-section hidden space-y-4">
+                        <!-- Pengaturan Logo Header BPKP -->
+                        <div class="bg-[#F0F9FF] p-4 rounded-xl border border-[#BAE6FD] flex flex-col sm:flex-row items-center gap-4">
+                            <div id="adm-logo-preview" class="w-16 h-16 rounded-xl bg-white border-2 border-[#0284C7] overflow-hidden flex items-center justify-center p-1.5 shrink-0 shadow-xs">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Logo_BPKP.svg/240px-Logo_BPKP.svg.png" alt="Preview Logo BPKP" class="w-full h-full object-contain">
+                            </div>
+                            <div class="flex-grow w-full space-y-2">
+                                <h4 class="text-xs font-bold text-[#0369A1] uppercase tracking-wider">Logo Header Kiri Atas (BPKP)</h4>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="inline-flex items-center gap-1.5 bg-white hover:bg-sky-50 text-[#0284C7] border border-[#7DD3FC] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-2xs">
+                                        <span>Unggah File Logo (PNG/JPG/SVG)</span>
+                                        <input type="file" accept="image/*" onchange="handleAdminHeaderLogoUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="resetHeaderLogoDefault()" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                                        Gunakan Logo Bawaan
+                                    </button>
+                                    <button type="button" onclick="clearHeaderLogoToText()" class="bg-white hover:bg-red-50 text-[#C85A53] border border-[#F5D0CD] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                                        Hapus Logo (Teks BPKP)
+                                    </button>
+                                </div>
+                                <input type="text" id="adm-header-logo-url" oninput="updateHeaderLogoFromUrl(); autoSaveDraftFromForm();" placeholder="Atau tempel URL gambar logo BPKP di sini..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Keamanan PIN Admin</h4>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Ubah PIN Halaman Admin</label>
+                                    <input type="text" id="adm-new-pin" oninput="autoSaveDraftFromForm()" placeholder="PIN baru..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold">
+                                </div>
+                                <p class="text-[11px] text-slate-500">PIN tersimpan otomatis dan ikut terbawa saat menyalin kode embed atau mengunduh HTML.</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Status Penyimpanan (Server + Browser)</h4>
+                                <p id="adm-storage-info" class="text-xs text-slate-600">Memeriksa kapasitas penyimpanan...</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="exportJsonBackup()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                                        Unduh Backup JSON
+                                    </button>
+                                    <label class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                                        Impor Backup JSON
+                                        <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="requestResetConfirmation()" class="bg-[#FDF2F2] hover:bg-[#FCE8E8] text-[#C85A53] border border-[#F5D0CD] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                                        Reset Data Bawaan
+                                    </button>
+                                </div>
+                                <!-- Konfirmasi Inline Reset -->
+                                <div id="reset-confirm-bar" class="hidden bg-amber-50 border border-amber-300 rounded-lg p-2.5 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-semibold text-amber-900">Yakin hapus simpanan & kembalikan data awal?</span>
+                                    <div class="flex gap-1.5 shrink-0">
+                                        <button type="button" onclick="executeResetAllDashboardData()" class="px-2.5 py-1 rounded bg-[#C85A53] text-white text-[11px] font-bold cursor-pointer">Ya, Reset</button>
+                                        <button type="button" onclick="document.getElementById('reset-confirm-bar').classList.add('hidden')" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 text-[11px] font-bold cursor-pointer">Batal</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#F0F9FF] p-4 rounded-xl border border-[#BAE6FD] space-y-2">
+                            <h4 class="text-xs font-bold text-[#0369A1] uppercase tracking-wider">Informasi Penyimpanan Permanen</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                • Di <strong>Cloudflare Pages</strong>, perubahan otomatis disimpan ke <strong>Cloudflare KV</strong> melalui endpoint <code>/api</code>.<br>
+                                • Di <strong>XAMPP (localhost)</strong>, perubahan otomatis disimpan ke file <code>data-bpkp-bali.json</code> melalui <code>api.php</code>.<br>
+                                • Anda juga dapat mengunduh file HTML mandiri atau menyalin kode embed kapan saja.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Tombol Aksi Modal Admin -->
+                <div class="bg-slate-100 px-5 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <span id="admin-toast-msg" class="text-xs font-bold text-emerald-700"></span>
+                    <div class="flex flex-wrap items-center gap-2 ml-auto">
+                        <button type="button" onclick="downloadStandaloneHtmlFile()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer">
+                            Unduh File HTML (.html)
+                        </button>
+                        <button type="button" onclick="copyGoogleSitesEmbedCode()" class="bg-white hover:bg-sky-50 text-[#0284C7] border border-[#7DD3FC] px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer">
+                            Salin Kode Embed (Google Sites)
+                        </button>
+                        <button type="button" onclick="saveCurrentAdminChanges(true)" class="bg-gradient-to-r from-[#C85A53] to-[#B84A43] hover:opacity-95 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition cursor-pointer">
+                            Simpan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STATE TERTANAM (DIISI OTOMATIS SAAT EKSPOR EMBED / UNDUH HTML) -->
+    <script id="bpkp-embedded-state" type="application/json">null</script>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPT UTAMA DASHBOARD & MULTI-LAYER PERSISTENCE          -->
+    <!-- ========================================================= -->
+    <script id="dashboard-main-script">
+        const STORAGE_KEY_BPKP_BALI = "bpkp_bali_dashboard_v3";
+        const IDB_NAME_BPKP_BALI = "BPKP_Bali_Dashboard_DB";
+        const IDB_STORE_BPKP_BALI = "stateStore";
+        const SERVER_API_ENDPOINTS = ["/api", "api.php"];
+        let activeServerEndpoint = null;
+
+        // DATA BAWAAN (DEFAULT)
+        const DEFAULT_HEADER_LOGO_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Logo_BPKP.svg/240px-Logo_BPKP.svg.png";
+        const DEFAULT_DASHBOARD_STATE = {
+            adminPin: "bpkp2026",
+            headerLogo: DEFAULT_HEADER_LOGO_URL,
+            kpi3Sub: "Kemiskinan turun -0,12% • IPM naik +0,65",
+            posturUpdated: "Update: Nov 2026 • BPKP Prov. Bali",
+            pemdaList: [
+                {
+                    id: "PROV",
+                    nama: "Pemerintah Provinsi Bali",
+                    jabatanKepala: "Gubernur Bali",
+                    namaKepala: "I Wayan Koster",
+                    wakil: "I Nyoman Giri Prasta",
+                    sekda: "Dewa Made Indra",
+                    inspektur: "I Wayan Sugiada",
+                    foto: "",
+                    bumd: [
+                        { nama: "PT Bank Pembangunan Daerah (BPD) Bali", sektor: "Perbankan" },
+                        { nama: "PT Jamkrida Bali Mandara", sektor: "Penjaminan Kredit" },
+                        { nama: "Perusda Bali (Bali Dwipa Jaya)", sektor: "Aneka Usaha" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 81.45,
+                    sakipPredikat: "A",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 92.40,
+                    pdrb: 298.45,
+                    pertumbuhan: 5.48,
+                    kemiskinan: 3.80,
+                    ipm: 78.25,
+                    tpt: 1.87,
+                    gini: 0.361,
+                    pendapatan: 7245.50,
+                    pad: 4680.20,
+                    tkd: 2540.30,
+                    belanja: 7490.80,
+                    belanjaModal: 1120.40
+                },
+                {
+                    id: "DPS",
+                    nama: "Pemerintah Kota Denpasar",
+                    jabatanKepala: "Wali Kota Denpasar",
+                    namaKepala: "I Gusti Ngurah Jaya Negara",
+                    wakil: "I Kadek Agus Arya Wibawa",
+                    sekda: "Ida Bagus Alit Wiradana",
+                    inspektur: "Putu Nining Chua",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Sewakadarma", sektor: "Air Minum" },
+                        { nama: "Perumda Pasar Sewakadarma", sektor: "Pengelolaan Pasar" },
+                        { nama: "Perumda Bhukti Praja Sewakadarma", sektor: "Aneka Usaha" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 76.80,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 93.15,
+                    pdrb: 64.12,
+                    pertumbuhan: 5.62,
+                    kemiskinan: 2.58,
+                    ipm: 85.22,
+                    tpt: 2.15,
+                    gini: 0.372,
+                    pendapatan: 2685.40,
+                    pad: 1590.10,
+                    tkd: 1055.30,
+                    belanja: 2810.25,
+                    belanjaModal: 465.80
+                },
+                {
+                    id: "BDG",
+                    nama: "Pemerintah Kabupaten Badung",
+                    jabatanKepala: "Bupati Badung",
+                    namaKepala: "I Wayan Adi Arnawa",
+                    wakil: "I Bagus Alit Sucipta",
+                    sekda: "Ida Bagus Surya Suamba",
+                    inspektur: "Luh Suryaniti",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Mangutama", sektor: "Air Minum" },
+                        { nama: "Perumda Pasar & Pangan Mangu Giri Sedana", sektor: "Pasar & Pangan" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 78.20,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 94.10,
+                    pdrb: 72.85,
+                    pertumbuhan: 6.15,
+                    kemiskinan: 2.12,
+                    ipm: 83.45,
+                    tpt: 1.92,
+                    gini: 0.348,
+                    pendapatan: 8420.00,
+                    pad: 7150.40,
+                    tkd: 1210.60,
+                    belanja: 8650.00,
+                    belanjaModal: 2140.50
+                },
+                {
+                    id: "GYR",
+                    nama: "Pemerintah Kabupaten Gianyar",
+                    jabatanKepala: "Bupati Gianyar",
+                    namaKepala: "I Made Mahayastra",
+                    wakil: "Anak Agung Gde Mayun",
+                    sekda: "I Dewa Gede Alit Mudiarta",
+                    inspektur: "I Gusti Bagus Adi Widhya Utama",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Sanjiwani", sektor: "Air Minum" },
+                        { nama: "PT BPR Bank Daerah Gianyar", sektor: "Perbankan" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 74.15,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 90.85,
+                    pdrb: 34.90,
+                    pertumbuhan: 5.54,
+                    kemiskinan: 3.74,
+                    ipm: 79.68,
+                    tpt: 1.75,
+                    gini: 0.339,
+                    pendapatan: 2790.30,
+                    pad: 1640.80,
+                    tkd: 1115.50,
+                    belanja: 2895.60,
+                    belanjaModal: 512.30
+                },
+                {
+                    id: "TBN",
+                    nama: "Pemerintah Kabupaten Tabanan",
+                    jabatanKepala: "Bupati Tabanan",
+                    namaKepala: "I Komang Gede Sanjaya",
+                    wakil: "I Made Dirga",
+                    sekda: "I Gede Susila",
+                    inspektur: "I Gusti Ngurah Supanji",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Tirta Amertha Buana", sektor: "Air Minum" },
+                        { nama: "Perumda Dharma Santika", sektor: "Pangan & Aneka Usaha" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 72.30,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 89.40,
+                    pdrb: 28.65,
+                    pertumbuhan: 5.12,
+                    kemiskinan: 4.18,
+                    ipm: 77.95,
+                    tpt: 1.62,
+                    gini: 0.321,
+                    pendapatan: 2210.40,
+                    pad: 685.20,
+                    tkd: 1495.20,
+                    belanja: 2280.10,
+                    belanjaModal: 340.70
+                },
+                {
+                    id: "BLL",
+                    nama: "Pemerintah Kabupaten Buleleng",
+                    jabatanKepala: "Bupati Buleleng",
+                    namaKepala: "I Nyoman Sutjidra",
+                    wakil: "Gede Supriatna",
+                    sekda: "Gede Suyasa",
+                    inspektur: "I Putu Karuna",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Hita Buleleng", sektor: "Air Minum" },
+                        { nama: "Perumda Pasar Argha Nayottama", sektor: "Pengelolaan Pasar" },
+                        { nama: "Perumda Swatantra", sektor: "Pertanian & Aneka Usaha" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 71.85,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 88.90,
+                    pdrb: 41.30,
+                    pertumbuhan: 5.08,
+                    kemiskinan: 5.12,
+                    ipm: 74.88,
+                    tpt: 2.04,
+                    gini: 0.342,
+                    pendapatan: 2540.80,
+                    pad: 590.40,
+                    tkd: 1910.40,
+                    belanja: 2615.90,
+                    belanjaModal: 395.20
+                },
+                {
+                    id: "KLK",
+                    nama: "Pemerintah Kabupaten Klungkung",
+                    jabatanKepala: "Bupati Klungkung",
+                    namaKepala: "I Made Satria",
+                    wakil: "Tjokorda Gde Surya Putra",
+                    sekda: "Anak Agung Gede Lesmana",
+                    inspektur: "I Made Seger",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Panca Mahottama", sektor: "Air Minum" },
+                        { nama: "Perumda Nusa Penida", sektor: "Pariwisata & Jasa" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 71.10,
+                    sakipPredikat: "BB",
+                    apip: 3,
+                    spip: 3,
+                    mcp: 89.75,
+                    pdrb: 11.45,
+                    pertumbuhan: 5.18,
+                    kemiskinan: 4.85,
+                    ipm: 74.12,
+                    tpt: 1.54,
+                    gini: 0.334,
+                    pendapatan: 1385.20,
+                    pad: 365.40,
+                    tkd: 998.80,
+                    belanja: 1430.50,
+                    belanjaModal: 245.60
+                },
+                {
+                    id: "BGL",
+                    nama: "Pemerintah Kabupaten Bangli",
+                    jabatanKepala: "Bupati Bangli",
+                    namaKepala: "Sang Nyoman Sedana Arta",
+                    wakil: "I Wayan Diar",
+                    sekda: "I Made Ari Pulasari",
+                    inspektur: "I Ketut Riang",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Danu Arta", sektor: "Air Minum" },
+                        { nama: "PT BPR Bank Daerah Bangli", sektor: "Perbankan" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 70.45,
+                    sakipPredikat: "BB",
+                    apip: 2,
+                    spip: 3,
+                    mcp: 86.20,
+                    pdrb: 9.85,
+                    pertumbuhan: 4.92,
+                    kemiskinan: 4.62,
+                    ipm: 71.85,
+                    tpt: 1.28,
+                    gini: 0.312,
+                    pendapatan: 1320.60,
+                    pad: 245.30,
+                    tkd: 1055.30,
+                    belanja: 1365.40,
+                    belanjaModal: 228.90
+                },
+                {
+                    id: "KRA",
+                    nama: "Pemerintah Kabupaten Karangasem",
+                    jabatanKepala: "Bupati Karangasem",
+                    namaKepala: "I Gusti Putu Parwata",
+                    wakil: "Pandu Prapanca Lagosa",
+                    sekda: "I Ketut Sedana Merta",
+                    inspektur: "I Komang Agus Sukasena",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Tohlangkir", sektor: "Air Minum" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 64.20,
+                    sakipPredikat: "B",
+                    apip: 2,
+                    spip: 3,
+                    mcp: 84.50,
+                    pdrb: 19.78,
+                    pertumbuhan: 4.86,
+                    kemiskinan: 5.88,
+                    ipm: 70.42,
+                    tpt: 1.49,
+                    gini: 0.329,
+                    pendapatan: 1945.70,
+                    pad: 412.50,
+                    tkd: 1502.20,
+                    belanja: 1998.40,
+                    belanjaModal: 318.40
+                },
+                {
+                    id: "JBR",
+                    nama: "Pemerintah Kabupaten Jembrana",
+                    jabatanKepala: "Bupati Jembrana",
+                    namaKepala: "I Made Kembang Hartawan",
+                    wakil: "I Gede Ngurah Patriana Krisna",
+                    sekda: "I Made Budiasa",
+                    inspektur: "Ni Wayan Koriani",
+                    foto: "",
+                    bumd: [
+                        { nama: "Perumda Air Minum Tirta Amertha Jati", sektor: "Air Minum" }
+                    ],
+                    opini: "WTP",
+                    sakipNilai: 63.95,
+                    sakipPredikat: "B",
+                    apip: 2,
+                    spip: 2,
+                    mcp: 85.10,
+                    pdrb: 15.55,
+                    pertumbuhan: 4.95,
+                    kemiskinan: 4.45,
+                    ipm: 74.65,
+                    tpt: 1.71,
+                    gini: 0.318,
+                    pendapatan: 1410.80,
+                    pad: 268.90,
+                    tkd: 1120.90,
+                    belanja: 1455.20,
+                    belanjaModal: 235.10
+                }
+            ],
+            isuStrategis: [
+                {
+                    wilayah: "ALL",
+                    kategori: "Tata Kelola & Akuntabilitas",
+                    judul: "Peningkatan Kapabilitas APIP & Maturitas SPIP Terintegrasi",
+                    deskripsi: "Pendampingan pemenuhan area perbaikan pada 3 Pemda dengan APIP Level 2 serta penguatan manajemen risiko terintegrasi di seluruh Pemda."
+                },
+                {
+                    wilayah: "ALL",
+                    kategori: "Kemiskinan & Stunting",
+                    judul: "Efektivitas Belanja Penanggulangan Kemiskinan Ekstrem & Stunting",
+                    deskripsi: "Evaluasi ketepatan sasaran penerima manfaat program perlindungan sosial dan konvergensi percepatan penurunan stunting."
+                },
+                {
+                    wilayah: "ALL",
+                    kategori: "Keuangan Daerah & PAD",
+                    judul: "Optimalisasi Pendapatan Asli Daerah (PAD) & Tata Kelola BUMD",
+                    deskripsi: "Pengawasan digitalisasi pajak/retribusi daerah (PBJT) serta peningkatan kontribusi dividen dan tata kelola BUMD sektor air minum dan perbankan."
+                },
+                {
+                    wilayah: "ALL",
+                    kategori: "Ketahanan Pangan & Inflasi",
+                    judul: "Pengendalian Inflasi Daerah & Ketahanan Pangan Strategis",
+                    deskripsi: "Monitoring distribusi komoditas pangan pokok dan evaluasi efektivitas belanja tidak terduga (BTT) dalam stabilisasi harga."
+                },
+                {
+                    wilayah: "ALL",
+                    kategori: "Infrastruktur & Pariwisata",
+                    judul: "Tata Kelola Pengelolaan Sampah & Infrastruktur Pariwisata Berkelanjutan",
+                    deskripsi: "Evaluasi proyek strategis pengelolaan sampah berbasis sumber/TPST dan tata kelola pungutan wisatawan asing."
+                },
+                {
+                    wilayah: "ALL",
+                    kategori: "Pengadaan Barang & Jasa",
+                    judul: "Pengawasan Perencanaan & Pelaksanaan PBJ Strategis Daerah",
+                    deskripsi: "Reviu HPS, pemanfaatan e-Katalog lokal/PDN, serta mitigasi risiko keterlambatan proyek fisik strategis daerah."
+                }
+            ]
+        };
+
+        // =========================================================
+        // MULTI-LAYER PERSISTENCE (SERVER KV/PHP + LOCALSTORAGE + INDEXEDDB + EMBEDDED)
+        // =========================================================
+        function normalizeState(parsed, fallback) {
+            if (!parsed || typeof parsed !== "object") return fallback;
+            return {
+                adminPin: parsed.adminPin || fallback.adminPin,
+                headerLogo: parsed.headerLogo !== undefined ? parsed.headerLogo : fallback.headerLogo,
+                kpi3Sub: parsed.kpi3Sub || fallback.kpi3Sub,
+                posturUpdated: parsed.posturUpdated || fallback.posturUpdated,
+                pemdaList: Array.isArray(parsed.pemdaList) && parsed.pemdaList.length ? parsed.pemdaList : fallback.pemdaList,
+                isuStrategis: Array.isArray(parsed.isuStrategis) ? parsed.isuStrategis : fallback.isuStrategis
+            };
+        }
+
+        function getEmbeddedBaseState() {
+            const fallback = JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_STATE));
+            try {
+                const scriptTag = document.getElementById("bpkp-embedded-state");
+                if (scriptTag && scriptTag.textContent.trim() && scriptTag.textContent.trim() !== "null") {
+                    const embedded = JSON.parse(scriptTag.textContent.trim());
+                    return normalizeState(embedded, fallback);
+                }
+            } catch (e) {}
+            return fallback;
+        }
+
+
+        // =========================================================
+        // HELPER ENDPOINT GRANULAR CLOUDFLARE (/api/pemda/:id)
+        // =========================================================
+        async function syncPemdaPutToCloudflare(pemdaObj) {
+            try {
+                const res = await fetch("/api/pemda/" + encodeURIComponent(pemdaObj.id), {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(pemdaObj)
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function syncPemdaDeleteFromCloudflare(pemdaId) {
+            try {
+                const res = await fetch("/api/pemda/" + encodeURIComponent(pemdaId), {
+                    method: "DELETE"
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function saveToIndexedDB(stateObj) {
+            return new Promise((resolve) => {
+                try {
+                    if (!window.indexedDB) return resolve(false);
+                    const req = indexedDB.open(IDB_NAME_BPKP_BALI, 1);
+                    req.onupgradeneeded = function(e) {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE_BPKP_BALI)) {
+                            db.createObjectStore(IDB_STORE_BPKP_BALI);
+                        }
+                    };
+                    req.onsuccess = function(e) {
+                        try {
+                            const db = e.target.result;
+                            const tx = db.transaction(IDB_STORE_BPKP_BALI, "readwrite");
+                            tx.objectStore(IDB_STORE_BPKP_BALI).put(stateObj, STORAGE_KEY_BPKP_BALI);
+                            tx.oncomplete = () => resolve(true);
+                            tx.onerror = () => resolve(false);
+                        } catch (err) {
+                            resolve(false);
+                        }
+                    };
+                    req.onerror = () => resolve(false);
+                } catch (err) {
+                    resolve(false);
+                }
+            });
+        }
+
+        function loadFromIndexedDB() {
+            return new Promise((resolve) => {
+                try {
+                    if (!window.indexedDB) return resolve(null);
+                    const req = indexedDB.open(IDB_NAME_BPKP_BALI, 1);
+                    req.onupgradeneeded = function(e) {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE_BPKP_BALI)) {
+                            db.createObjectStore(IDB_STORE_BPKP_BALI);
+                        }
+                    };
+                    req.onsuccess = function(e) {
+                        try {
+                            const db = e.target.result;
+                            const tx = db.transaction(IDB_STORE_BPKP_BALI, "readonly");
+                            const getReq = tx.objectStore(IDB_STORE_BPKP_BALI).get(STORAGE_KEY_BPKP_BALI);
+                            getReq.onsuccess = () => resolve(getReq.result || null);
+                            getReq.onerror = () => resolve(null);
+                        } catch (err) {
+                            resolve(null);
+                        }
+                    };
+                    req.onerror = () => resolve(null);
+                } catch (err) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function saveDashboardStorage(stateObj) {
+            const serialized = JSON.stringify(stateObj);
+            let serverOk = false;
+            let serverLabel = "Server";
+
+            // 1. Prioritas Utama: Simpan ke Cloudflare KV (/api) atau XAMPP PHP (api.php)
+            const endpointsToTry = activeServerEndpoint
+                ? [activeServerEndpoint, ...SERVER_API_ENDPOINTS.filter(e => e !== activeServerEndpoint)]
+                : SERVER_API_ENDPOINTS;
+
+            for (const endpoint of endpointsToTry) {
+                try {
+                    const res = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: serialized
+                    });
+                    if (res.ok) {
+                        const jsonRes = await res.json();
+                        if (jsonRes && jsonRes.ok) {
+                            serverOk = true;
+                            activeServerEndpoint = endpoint;
+                            serverLabel = endpoint === "/api" ? "Cloudflare KV" : "data-bpkp-bali.json";
+                            break;
+                        }
+                    }
+                } catch (err) {}
+            }
+
+            // 2. Cadangan Browser (localStorage, window.name, IndexedDB)
+            let localOk = false;
+            try {
+                localStorage.setItem(STORAGE_KEY_BPKP_BALI, serialized);
+                localOk = true;
+            } catch (err) {}
+
+            try {
+                window.name = STORAGE_KEY_BPKP_BALI + "::" + serialized;
+            } catch (err) {}
+
+            const idbOk = await saveToIndexedDB(stateObj);
+
+            const embedTag = document.getElementById("bpkp-embedded-state");
+            if (embedTag) {
+                embedTag.textContent = serialized;
+            }
+
+            if (serverOk) {
+                updateStorageIndicator(true, "Tersimpan ke Server (" + serverLabel + ")");
+                return true;
+            } else if (localOk || idbOk) {
+                updateStorageIndicator(true, localOk ? "Tersimpan (localStorage + IndexedDB)" : "Tersimpan (IndexedDB)");
+                return true;
+            } else {
+                updateStorageIndicator(false, "Mode Sandbox: Gunakan Salin Kode Embed / Unduh HTML");
+                return false;
+            }
+        }
+
+        function loadDashboardStorageSync() {
+            const baseState = getEmbeddedBaseState();
+            try {
+                const rawLocal = localStorage.getItem(STORAGE_KEY_BPKP_BALI);
+                if (rawLocal) {
+                    updateStorageIndicator(true, "Dimuat dari localStorage");
+                    return normalizeState(JSON.parse(rawLocal), baseState);
+                }
+            } catch (e) {}
+
+            try {
+                if (typeof window.name === "string" && window.name.startsWith(STORAGE_KEY_BPKP_BALI + "::")) {
+                    const rawWin = window.name.slice((STORAGE_KEY_BPKP_BALI + "::").length);
+                    updateStorageIndicator(true, "Dimuat dari Memori Tab");
+                    return normalizeState(JSON.parse(rawWin), baseState);
+                }
+            } catch (e) {}
+
+            updateStorageIndicator(true, "Data Bawaan / Tertanam");
+            return baseState;
+        }
+
+        async function hydrateFromIndexedDBIfNeeded() {
+            // 1. Selalu cek data terbaru dari server Cloudflare KV (/api) atau PHP (api.php) terlebih dahulu
+            for (const endpoint of SERVER_API_ENDPOINTS) {
+                try {
+                    const res = await fetch(endpoint + "?t=" + Date.now(), { cache: "no-store" });
+                    if (res.ok) {
+                        const serverData = await res.json();
+                        activeServerEndpoint = endpoint;
+                        const label = endpoint === "/api" ? "Cloudflare KV" : "data-bpkp-bali.json";
+                        if (serverData && Array.isArray(serverData.pemdaList) && serverData.pemdaList.length) {
+                            appState = normalizeState(serverData, appState);
+                            try { localStorage.setItem(STORAGE_KEY_BPKP_BALI, JSON.stringify(appState)); } catch (e) {}
+                            updateStorageIndicator(true, "Dimuat dari Server (" + label + ")");
+                            renderAll();
+                            return;
+                        } else if (serverData && serverData.status === "empty") {
+                            updateStorageIndicator(true, "Terhubung ke " + label + " (Siap Simpan)");
+                            break;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Fallback ke IndexedDB jika localStorage kosong
+            try {
+                const rawLocal = localStorage.getItem(STORAGE_KEY_BPKP_BALI);
+                if (rawLocal) return;
+            } catch (e) {}
+
+            const idbData = await loadFromIndexedDB();
+            if (idbData) {
+                appState = normalizeState(idbData, appState);
+                updateStorageIndicator(true, "Dimuat dari IndexedDB");
+                renderAll();
+            }
+        }
+
+        async function resetDashboardStorage() {
+            for (const endpoint of SERVER_API_ENDPOINTS) {
+                try {
+                    await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ action: "reset" })
+                    });
+                } catch (e) {}
+            }
+            try { localStorage.removeItem(STORAGE_KEY_BPKP_BALI); } catch (e) {}
+            try { window.name = ""; } catch (e) {}
+            try {
+                if (window.indexedDB) indexedDB.deleteDatabase(IDB_NAME_BPKP_BALI);
+            } catch (e) {}
+            const embedTag = document.getElementById("bpkp-embedded-state");
+            if (embedTag) embedTag.textContent = "null";
+            appState = JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_STATE));
+            updateStorageIndicator(true, "Direset ke Data Bawaan");
+        }
+
+        function updateStorageIndicator(ok, text) {
+            const el = document.getElementById("storage-status-pill");
+            if (!el) return;
+            el.textContent = "Penyimpanan: " + text;
+            el.className = ok
+                ? "text-[11px] font-semibold text-[#0369A1] bg-[#F0F9FF] px-3 py-1.5 rounded-lg border border-[#BAE6FD] shadow-2xs"
+                : "text-[11px] font-semibold text-[#B84A43] bg-[#FDF2F2] px-3 py-1.5 rounded-lg border border-[#F5D0CD] shadow-2xs";
+        }
+
+        // State Aktif
+        let appState = loadDashboardStorageSync();
+        let activePosturKey = null;
+        let activePosturFilter = "ALL";
+        let kemiskinanChartInstance = null;
+        let ipmChartInstance = null;
+        let isAdminAuthenticated = false;
+        let tempUploadedPhotoDataUrl = null;
+        let autoSaveTimer = null;
+
+        // =========================================================
+        // NAVIGASI TAB UTAMA
+        // =========================================================
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            document.getElementById(tabId).classList.remove("hidden");
+
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.remove("tab-active");
+                btn.classList.add("tab-inactive");
+            });
+            const activeBtn = document.getElementById("btn-" + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove("tab-inactive");
+                activeBtn.classList.add("tab-active");
+            }
+
+            if (tabId === "tab3") {
+                renderCharts();
+            }
+        }
+
+        function getFilteredPemda() {
+            const filterVal = document.getElementById("wilayahFilter").value;
+            if (filterVal === "ALL") return appState.pemdaList;
+            return appState.pemdaList.filter(p => p.id === filterVal);
+        }
+
+        function formatNum(num, dec = 2) {
+            return Number(num || 0).toLocaleString("id-ID", {
+                minimumFractionDigits: dec,
+                maximumFractionDigits: dec
+            });
+        }
+
+        function getInitials(name) {
+            if (!name) return "KD";
+            const parts = name.replace(/^(Dr\.|Prof\.|Ir\.|H\.|Hj\.|I |Ni |Ida Bagus |Anak Agung |Tjokorda |Sang Nyoman )/i, "").trim().split(/\s+/);
+            return parts.slice(0, 2).map(s => s[0] || "").join("").toUpperCase() || "KD";
+        }
+
+        // =========================================================
+        // RENDER TAB 1: PROFIL PEJABAT, BUMD & TABEL TATA KELOLA
+        // =========================================================
+        function renderTab1() {
+            const list = getFilteredPemda();
+            const cardsContainer = document.getElementById("profil-pemda-cards");
+            const countBadge = document.getElementById("profil-count-badge");
+            countBadge.textContent = `${list.length} Entitas Pemda Bali`;
+
+            cardsContainer.innerHTML = list.map((p, index) => {
+                const isBlueTheme = index % 2 === 0;
+                const topBorderClass = isBlueTheme ? "border-t-4 border-t-[#0284C7]" : "border-t-4 border-t-[#C85A53]";
+                const headerTintClass = isBlueTheme ? "bg-[#F4FAFE]" : "bg-[#FDF6F6]";
+                const photoBoxBgClass = isBlueTheme ? "bg-[#0077B6]" : "bg-[#B85450]";
+                const pillBadgeBgClass = isBlueTheme ? "bg-[#0077B6]" : "bg-[#B85450]";
+                const cleanPemdaTitle = p.nama.replace(/^Pemerintah\s+/i, "");
+                const shortRoleLabel = (p.jabatanKepala || "Kepala Daerah")
+                    .replace("Pemerintah ", "")
+                    .replace("Kota Denpasar", "DPS")
+                    .replace("Kabupaten ", "Kab. ");
+
+                const photoInnerHtml = p.foto
+                    ? `<img src="${p.foto}" alt="${p.namaKepala}" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                       <div style="display:none" class="w-full h-full ${photoBoxBgClass} text-white font-semibold text-xs text-center px-2 items-center justify-center leading-snug">${shortRoleLabel}</div>`
+                    : `<div class="w-full h-full ${photoBoxBgClass} text-white font-semibold text-xs text-center px-2 flex items-center justify-center leading-snug">${shortRoleLabel}</div>`;
+
+                const bumdHtml = (p.bumd && p.bumd.length)
+                    ? p.bumd.map(b => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">${b.nama} <span class="text-slate-400">(${b.sektor})</span></span>`).join("")
+                    : `<span class="text-[11px] text-slate-400 italic">Tidak ada data BUMD</span>`;
+
+                return `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 ${topBorderClass} overflow-hidden flex flex-col justify-between transition hover:shadow-md">
+                    <!-- Bagian Atas Kartu (Foto Vertikal Kiri + Identitas & Rincian Pejabat Kanan) -->
+                    <div class="${headerTintClass} p-5 border-b border-slate-100">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                            <!-- Kotak Foto Vertikal + Lencana Kode Wilayah -->
+                            <div class="relative shrink-0 pb-2.5">
+                                <div class="w-28 h-32 rounded-2xl overflow-hidden shadow-sm border-2 border-white ${photoBoxBgClass}">
+                                    ${photoInnerHtml}
+                                </div>
+                                <span class="absolute bottom-0 left-1/2 -translate-x-1/2 ${pillBadgeBgClass} text-white text-[11px] font-extrabold tracking-wider uppercase px-3.5 py-0.5 rounded-full shadow-xs border border-white/80">
+                                    ${p.id}
+                                </span>
+                            </div>
+
+                            <!-- Judul Wilayah + Tabel 4 Baris Pejabat -->
+                            <div class="flex-grow w-full">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">${cleanPemdaTitle}</h3>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#E0F2FE] text-[#0284C7] shrink-0">
+                                        Opini ${p.opini}
+                                    </span>
+                                </div>
+
+                                <div class="bg-white rounded-xl border border-slate-200/80 px-4 py-2.5 shadow-2xs divide-y divide-slate-100 text-xs">
+                                    <div class="py-1.5 flex items-center justify-between gap-3">
+                                        <span class="text-slate-400 font-medium shrink-0">Kepala Daerah:</span>
+                                        <span class="font-bold text-slate-800 text-right">${p.namaKepala}</span>
+                                    </div>
+                                    <div class="py-1.5 flex items-center justify-between gap-3">
+                                        <span class="text-slate-400 font-medium shrink-0">Wakil Kepala Daerah:</span>
+                                        <span class="font-semibold text-slate-700 text-right">${p.wakil || "-"}</span>
+                                    </div>
+                                    <div class="py-1.5 flex items-center justify-between gap-3">
+                                        <span class="text-slate-400 font-medium shrink-0">Sekretaris Daerah:</span>
+                                        <span class="font-semibold text-slate-700 text-right">${p.sekda || "-"}</span>
+                                    </div>
+                                    <div class="py-1.5 flex items-center justify-between gap-3">
+                                        <span class="text-slate-400 font-medium shrink-0">Inspektur Daerah:</span>
+                                        <span class="font-bold text-[#0284C7] text-right">${p.inspektur || "-"}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian Bawah Kartu: Capaian Tata Kelola & APIP / SPIP + BUMD -->
+                    <div class="p-5 bg-white space-y-4">
+                        <div>
+                            <span class="block text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2.5">
+                                CAPAIAN TATA KELOLA & APIP / SPIP
+                            </span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                                <div class="bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl py-2.5 px-2">
+                                    <span class="block text-[11px] font-medium text-slate-500 mb-0.5">Opini BPK</span>
+                                    <span class="text-sm font-extrabold text-[#0284C7]">${p.opini}</span>
+                                </div>
+                                <div class="bg-[#FDF2F2] border border-[#F5D0CD] rounded-xl py-2.5 px-2">
+                                    <span class="block text-[11px] font-medium text-slate-500 mb-0.5">Nilai SAKIP</span>
+                                    <span class="text-sm font-extrabold text-[#C85A53]">${formatNum(p.sakipNilai)} (${p.sakipPredikat})</span>
+                                </div>
+                                <div class="bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl py-2.5 px-2">
+                                    <span class="block text-[11px] font-medium text-slate-500 mb-0.5">Kapabilitas APIP</span>
+                                    <span class="text-sm font-extrabold text-[#0284C7]">Level ${p.apip}</span>
+                                </div>
+                                <div class="bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl py-2.5 px-2">
+                                    <span class="block text-[11px] font-medium text-slate-500 mb-0.5">Maturitas SPIP</span>
+                                    <span class="text-sm font-extrabold text-[#0284C7]">Level ${p.spip}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase mr-1">BUMD Binaan:</span>
+                            ${bumdHtml}
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+
+            const tbody = document.getElementById("table-tatakelola");
+            tbody.innerHTML = list.map((p, idx) => `
+                <tr class="hover:bg-sky-50/50 transition">
+                    <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${p.nama}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${p.opini}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center font-bold text-[#B84A43]">${formatNum(p.sakipNilai)} (${p.sakipPredikat})</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${Number(p.apip) >= 3 ? 'bg-sky-50 text-[#0284C7] border border-sky-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">Level ${p.apip}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${Number(p.spip) >= 3 ? 'bg-sky-50 text-[#0284C7] border border-sky-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">Level ${p.spip}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center font-bold text-slate-700">${formatNum(p.mcp)}%</td>
+                </tr>
+            `).join("");
+        }
+
+        // =========================================================
+        // RENDER TAB 2: RINGKASAN KPI & POSTUR TATA KELOLA
+        // =========================================================
+        function renderTab2() {
+            const filterVal = document.getElementById("wilayahFilter").value;
+            const all = appState.pemdaList;
+            const prov = all.find(p => p.id === "PROV") || all[0];
+
+            document.getElementById("postur-updated").textContent = appState.posturUpdated;
+
+            if (filterVal === "ALL") {
+                const wtpCount = all.filter(p => p.opini === "WTP").length;
+                const avgSakip = all.length ? all.reduce((s, p) => s + Number(p.sakipNilai), 0) / all.length : 0;
+                const countA = all.filter(p => p.sakipPredikat === "A" || p.sakipPredikat === "AA").length;
+                const countBB = all.filter(p => p.sakipPredikat === "BB").length;
+                const countB = all.filter(p => p.sakipPredikat === "B").length;
+
+                document.getElementById("kpi1-label").textContent = "CAKUPAN WILKER";
+                document.getElementById("kpi1-val").textContent = `${all.length} Pemda`;
+                document.getElementById("kpi1-sub").textContent = `${all.length ? Math.round((wtpCount / all.length) * 100) : 0}% Opini WTP`;
+
+                document.getElementById("kpi2-label").textContent = "RATA-RATA NILAI SAKIP";
+                document.getElementById("kpi2-val").textContent = formatNum(avgSakip);
+                document.getElementById("kpi2-sub").textContent = `${countA} Predikat A • ${countBB} BB • ${countB} B`;
+
+                document.getElementById("kpi3-label").textContent = "KEMISKINAN & IPM PROV. (2026)";
+                document.getElementById("kpi3-val1").textContent = `${formatNum(prov.kemiskinan)}%`;
+                document.getElementById("kpi3-val2").textContent = formatNum(prov.ipm);
+                document.getElementById("kpi3-sub").textContent = appState.kpi3Sub;
+
+                document.getElementById("kpi4-label").textContent = "PDRB & PERTUMBUHAN BALI";
+                document.getElementById("kpi4-val").textContent = `Rp ${formatNum(prov.pdrb)} T`;
+                document.getElementById("kpi4-sub").textContent = `Laju Pertumbuhan: ${formatNum(prov.pertumbuhan)}%`;
+            } else {
+                const p = all.find(item => item.id === filterVal) || prov;
+                document.getElementById("kpi1-label").textContent = "OPINI LKPD BPK";
+                document.getElementById("kpi1-val").textContent = p.opini;
+                document.getElementById("kpi1-sub").textContent = `MCP KPK: ${formatNum(p.mcp)}%`;
+
+                document.getElementById("kpi2-label").textContent = "NILAI & PREDIKAT SAKIP";
+                document.getElementById("kpi2-val").textContent = `${formatNum(p.sakipNilai)} (${p.sakipPredikat})`;
+                document.getElementById("kpi2-sub").textContent = `APIP Level ${p.apip} • SPIP Level ${p.spip}`;
+
+                document.getElementById("kpi3-label").textContent = "KEMISKINAN & IPM (2026)";
+                document.getElementById("kpi3-val1").textContent = `${formatNum(p.kemiskinan)}%`;
+                document.getElementById("kpi3-val2").textContent = formatNum(p.ipm);
+                document.getElementById("kpi3-sub").textContent = `TPT: ${formatNum(p.tpt)}% • Gini: ${formatNum(p.gini, 3)}`;
+
+                document.getElementById("kpi4-label").textContent = "PDRB & PERTUMBUHAN";
+                document.getElementById("kpi4-val").textContent = `Rp ${formatNum(p.pdrb)} T`;
+                document.getElementById("kpi4-sub").textContent = `Laju Pertumbuhan: ${formatNum(p.pertumbuhan)}%`;
+            }
+
+            const wtpCount = all.filter(p => p.opini === "WTP").length;
+            const sakipA = all.filter(p => p.sakipPredikat === "A" || p.sakipPredikat === "AA").length;
+            const sakipBB = all.filter(p => p.sakipPredikat === "BB").length;
+            const sakipB = all.filter(p => p.sakipPredikat === "B").length;
+            const apip3 = all.filter(p => Number(p.apip) >= 3).length;
+            const apip2 = all.filter(p => Number(p.apip) < 3).length;
+            const spip3 = all.filter(p => Number(p.spip) >= 3).length;
+            const spip2 = all.filter(p => Number(p.spip) < 3).length;
+
+            document.getElementById("postur-wtp").textContent = `${wtpCount} / ${all.length} (${all.length ? Math.round((wtpCount / all.length) * 100) : 0}%)`;
+            document.getElementById("postur-sakip").textContent = `${sakipA} A • ${sakipBB} BB • ${sakipB} B`;
+            document.getElementById("postur-apip").textContent = `${apip3} Lvl 3 • ${apip2} Lvl 2`;
+            document.getElementById("postur-spip").textContent = `${spip3} Lvl 3 • ${spip2} Lvl 2`;
+
+            if (activePosturKey) {
+                renderPosturDetailCards();
+            }
+        }
+
+        function openPosturDetail(key) {
+            activePosturKey = key;
+            activePosturFilter = "ALL";
+            document.getElementById("postur-detail-panel").classList.remove("hidden");
+            renderPosturDetailCards();
+        }
+
+        function closePosturDetail() {
+            activePosturKey = null;
+            document.getElementById("postur-detail-panel").classList.add("hidden");
+        }
+
+        function filterPosturStatus(status) {
+            activePosturFilter = status;
+            renderPosturDetailCards();
+        }
+
+        function renderPosturDetailCards() {
+            const metaMap = {
+                wtp: { badge: "OPINI BPK", title: "Rincian Capaian Opini LKPD BPK (Target: WTP)" },
+                sakip: { badge: "PREDIKAT SAKIP", title: "Rincian Capaian Predikat SAKIP (Target Tercapai: Minimal BB)" },
+                apip: { badge: "KAPABILITAS APIP", title: "Rincian Kapabilitas APIP (Target Tercapai: Level 3)" },
+                spip: { badge: "MATURITAS SPIP", title: "Rincian Maturitas SPIP Terintegrasi (Target Tercapai: Level 3)" }
+            };
+            const meta = metaMap[activePosturKey];
+            if (!meta) return;
+
+            document.getElementById("detail-badge-tema").textContent = meta.badge;
+            document.getElementById("detail-title").textContent = meta.title;
+
+            const evaluated = appState.pemdaList.map(p => {
+                let tercapai = false;
+                let nilaiText = "";
+                if (activePosturKey === "wtp") {
+                    tercapai = p.opini === "WTP";
+                    nilaiText = `Opini ${p.opini}`;
+                } else if (activePosturKey === "sakip") {
+                    tercapai = ["AA", "A", "BB"].includes(p.sakipPredikat);
+                    nilaiText = `${p.sakipPredikat} (${formatNum(p.sakipNilai)})`;
+                } else if (activePosturKey === "apip") {
+                    tercapai = Number(p.apip) >= 3;
+                    nilaiText = `Level ${p.apip}`;
+                } else if (activePosturKey === "spip") {
+                    tercapai = Number(p.spip) >= 3;
+                    nilaiText = `Level ${p.spip}`;
+                }
+                return { nama: p.nama, tercapai, nilaiText };
+            });
+
+            const countTercapai = evaluated.filter(e => e.tercapai).length;
+            const countBelum = evaluated.length - countTercapai;
+            document.getElementById("count-tercapai").textContent = countTercapai;
+            document.getElementById("count-belum").textContent = countBelum;
+
+            ["ALL", "TERCAPAI", "BELUM"].forEach(st => {
+                const btn = document.getElementById("filter-status-" + st);
+                if (btn) {
+                    btn.className = st === activePosturFilter
+                        ? "px-3 py-1 rounded-md text-xs font-semibold bg-[#0284C7] text-white transition cursor-pointer"
+                        : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer";
+                }
+            });
+
+            const shown = evaluated.filter(e => {
+                if (activePosturFilter === "TERCAPAI") return e.tercapai;
+                if (activePosturFilter === "BELUM") return !e.tercapai;
+                return true;
+            });
+
+            document.getElementById("detail-pemda-grid").innerHTML = shown.map(item => `
+                <div class="bg-white rounded-lg p-3 border ${item.tercapai ? 'border-emerald-200' : 'border-amber-200'} shadow-2xs flex flex-col justify-between">
+                    <span class="text-xs font-bold text-slate-800 leading-snug">${item.nama.replace("Pemerintah ", "")}</span>
+                    <div class="mt-2 flex items-center justify-between">
+                        <span class="text-xs font-extrabold ${item.tercapai ? 'text-emerald-700' : 'text-amber-700'}">${item.nilaiText}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${item.tercapai ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${item.tercapai ? 'Tercapai' : 'Proses'}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // =========================================================
+        // RENDER TAB 3: STATISTIK MAKRO & GRAFIK
+        // =========================================================
+        function renderTab3() {
+            const list = getFilteredPemda();
+            const tbody = document.getElementById("table-makro");
+            tbody.innerHTML = list.map(p => `
+                <tr class="hover:bg-sky-50/50 transition">
+                    <td class="py-3 px-4 font-bold text-slate-800">${p.nama}</td>
+                    <td class="py-3 px-4 text-right font-semibold text-slate-700">${formatNum(p.pdrb)}</td>
+                    <td class="py-3 px-4 text-center font-bold text-[#0284C7]">${formatNum(p.pertumbuhan)}%</td>
+                    <td class="py-3 px-4 text-center font-bold text-[#B84A43]">${formatNum(p.kemiskinan)}%</td>
+                    <td class="py-3 px-4 text-center font-bold text-slate-800">${formatNum(p.ipm)}</td>
+                    <td class="py-3 px-4 text-center text-slate-600">${formatNum(p.tpt)}%</td>
+                    <td class="py-3 px-4 text-center text-slate-600">${formatNum(p.gini, 3)}</td>
+                </tr>
+            `).join("");
+
+            if (!document.getElementById("tab3").classList.contains("hidden")) {
+                renderCharts();
+            }
+        }
+
+        function renderCharts() {
+            const list = appState.pemdaList;
+            const labels = list.map(p => p.nama.replace("Pemerintah ", "").replace("Kabupaten ", "Kab. "));
+            const dataKemiskinan = list.map(p => Number(p.kemiskinan));
+            const dataIpm = list.map(p => Number(p.ipm));
+
+            const ctx1 = document.getElementById("kemiskinanChart");
+            if (ctx1) {
+                if (kemiskinanChartInstance) kemiskinanChartInstance.destroy();
+                kemiskinanChartInstance = new Chart(ctx1, {
+                    type: "bar",
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: "Kemiskinan (%)",
+                            data: dataKemiskinan,
+                            backgroundColor: "#C85A53",
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+
+            const ctx2 = document.getElementById("ipmChart");
+            if (ctx2) {
+                if (ipmChartInstance) ipmChartInstance.destroy();
+                ipmChartInstance = new Chart(ctx2, {
+                    type: "bar",
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: "IPM",
+                            data: dataIpm,
+                            backgroundColor: "#0284C7",
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { min: 65, max: 90 } }
+                    }
+                });
+            }
+        }
+
+        // =========================================================
+        // RENDER TAB 4: KEUANGAN DAERAH & ISU STRATEGIS
+        // =========================================================
+        function renderTab4() {
+            const list = getFilteredPemda();
+            const tbody = document.getElementById("table-apbd");
+            tbody.innerHTML = list.map(p => {
+                const rasioPad = p.pendapatan > 0 ? (Number(p.pad) / Number(p.pendapatan)) * 100 : 0;
+                return `
+                <tr class="hover:bg-sky-50/50 transition">
+                    <td class="py-3 px-4 font-bold text-slate-800">${p.nama}</td>
+                    <td class="py-3 px-4 text-right font-semibold text-slate-800">${formatNum(p.pendapatan)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-[#0284C7]">${formatNum(p.pad)}</td>
+                    <td class="py-3 px-4 text-right text-slate-600">${formatNum(p.tkd)}</td>
+                    <td class="py-3 px-4 text-right font-semibold text-slate-800">${formatNum(p.belanja)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-[#B84A43]">${formatNum(p.belanjaModal)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]">${formatNum(rasioPad, 1)}%</span>
+                    </td>
+                </tr>`;
+            }).join("");
+
+            const filterVal = document.getElementById("wilayahFilter").value;
+            const isuList = appState.isuStrategis.filter(isu => filterVal === "ALL" || isu.wilayah === "ALL" || isu.wilayah === filterVal);
+            document.getElementById("isu-strategis-grid").innerHTML = isuList.map(isu => `
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between space-y-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD] mb-2">${isu.kategori}</span>
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${isu.judul}</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${isu.deskripsi}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderHeaderLogo() {
+            const imgEl = document.getElementById("header-logo-img");
+            const fallbackEl = document.getElementById("header-logo-fallback");
+            const logoSrc = appState.headerLogo !== undefined ? appState.headerLogo : DEFAULT_HEADER_LOGO_URL;
+            if (imgEl && fallbackEl) {
+                if (logoSrc) {
+                    imgEl.src = logoSrc;
+                    imgEl.style.display = "block";
+                    fallbackEl.style.display = "none";
+                } else {
+                    imgEl.style.display = "none";
+                    fallbackEl.style.display = "flex";
+                }
+            }
+        }
+
+        function syncWilayahFilterDropdown() {
+            const filterSel = document.getElementById("wilayahFilter");
+            if (!filterSel) return;
+            const currentVal = filterSel.value;
+            const optionsHtml = [
+                `<option value="ALL">Semua Wilayah (${appState.pemdaList.length} Pemda)</option>`,
+                ...appState.pemdaList.map(p => `<option value="${p.id}">${p.nama.replace(/^Pemerintah\s+/i, "")}</option>`)
+            ].join("");
+            filterSel.innerHTML = optionsHtml;
+            if (currentVal === "ALL" || appState.pemdaList.some(p => p.id === currentVal)) {
+                filterSel.value = currentVal;
+            } else {
+                filterSel.value = "ALL";
+            }
+        }
+
+        function renderAll() {
+            syncWilayahFilterDropdown();
+            renderHeaderLogo();
+            renderTab1();
+            renderTab2();
+            renderTab3();
+            renderTab4();
+        }
+
+        // =========================================================
+        // LOGIKA HALAMAN ADMIN TERPADU (CRUD + LOGO + AUTO-SAVE)
+        // =========================================================
+        function openAdminModal() {
+            document.getElementById("adminModal").classList.remove("hidden");
+            document.getElementById("admin-toast-msg").textContent = "";
+            if (isAdminAuthenticated) {
+                showAdminWorkspace();
+            } else {
+                document.getElementById("admin-login-screen").classList.remove("hidden");
+                document.getElementById("admin-panel-content").classList.add("hidden");
+                document.getElementById("admin-pin-input").value = "";
+                document.getElementById("admin-pin-error").classList.add("hidden");
+            }
+        }
+
+        function closeAdminModal() {
+            if (isAdminAuthenticated) {
+                saveCurrentAdminChanges(false);
+            }
+            document.getElementById("adminModal").classList.add("hidden");
+        }
+
+        function verifyAdminPin() {
+            const inputPin = document.getElementById("admin-pin-input").value.trim();
+            if (inputPin === appState.adminPin) {
+                isAdminAuthenticated = true;
+                showAdminWorkspace();
+            } else {
+                document.getElementById("admin-pin-error").classList.remove("hidden");
+            }
+        }
+
+        function showAdminWorkspace() {
+            document.getElementById("admin-login-screen").classList.add("hidden");
+            document.getElementById("admin-panel-content").classList.remove("hidden");
+            document.getElementById("admin-panel-content").classList.add("flex");
+            document.getElementById("admin-new-pemda-bar").classList.add("hidden");
+            document.getElementById("admin-delete-pemda-bar").classList.add("hidden");
+
+            const sel = document.getElementById("adminPemdaSelect");
+            const prevSelected = sel.value;
+            sel.innerHTML = appState.pemdaList.map(p => `<option value="${p.id}">${p.nama}</option>`).join("");
+            if (prevSelected && appState.pemdaList.some(p => p.id === prevSelected)) {
+                sel.value = prevSelected;
+            }
+            loadAdminPemdaForm();
+            renderAdminIsuList();
+            document.getElementById("adm-kpi3-sub").value = appState.kpi3Sub;
+            document.getElementById("adm-postur-updated").value = appState.posturUpdated;
+            document.getElementById("adm-new-pin").value = appState.adminPin;
+
+            const logoUrlInput = document.getElementById("adm-header-logo-url");
+            if (logoUrlInput) {
+                logoUrlInput.value = appState.headerLogo && !appState.headerLogo.startsWith("data:") ? appState.headerLogo : "";
+                renderAdminHeaderLogoPreview(appState.headerLogo || "");
+            }
+            updateAdminStorageDiagnostic();
+        }
+
+        function switchAdminTab(subId) {
+            document.querySelectorAll(".admin-section").forEach(el => el.classList.add("hidden"));
+            document.getElementById(subId).classList.remove("hidden");
+
+            ["adm-tab1", "adm-tab2", "adm-tab3", "adm-tab4", "adm-tab5"].forEach(id => {
+                const btn = document.getElementById("btn-" + id);
+                if (btn) {
+                    btn.className = id === subId
+                        ? "admin-subtab-active px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer"
+                        : "admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer";
+                }
+            });
+
+            const selectorWrap = document.getElementById("admin-pemda-selector-wrap");
+            selectorWrap.style.display = subId === "adm-tab5" ? "none" : "flex";
+            if (subId === "adm-tab5") {
+                document.getElementById("admin-new-pemda-bar").classList.add("hidden");
+                document.getElementById("admin-delete-pemda-bar").classList.add("hidden");
+            }
+        }
+
+        function loadAdminPemdaForm() {
+            const id = document.getElementById("adminPemdaSelect").value;
+            const p = appState.pemdaList.find(item => item.id === id);
+            if (!p) return;
+
+            tempUploadedPhotoDataUrl = null;
+            document.getElementById("adm-foto-url").value = p.foto && !p.foto.startsWith("data:") ? p.foto : "";
+            renderAdminPhotoPreview(p.foto, p.namaKepala);
+
+            document.getElementById("adm-jabatan-kepala").value = p.jabatanKepala || "";
+            document.getElementById("adm-nama-kepala").value = p.namaKepala || "";
+            document.getElementById("adm-wakil").value = p.wakil || "";
+            document.getElementById("adm-sekda").value = p.sekda || "";
+            document.getElementById("adm-inspektur").value = p.inspektur || "";
+
+            const bumdWrap = document.getElementById("adm-bumd-list");
+            bumdWrap.innerHTML = "";
+            (p.bumd || []).forEach(b => addAdminBumdRow(b.nama, b.sektor));
+
+            document.getElementById("adm-opini").value = p.opini || "WTP";
+            document.getElementById("adm-sakip-nilai").value = p.sakipNilai;
+            document.getElementById("adm-sakip-predikat").value = p.sakipPredikat;
+            document.getElementById("adm-apip").value = String(p.apip);
+            document.getElementById("adm-spip").value = String(p.spip);
+            document.getElementById("adm-mcp").value = p.mcp;
+
+            document.getElementById("adm-pdrb").value = p.pdrb;
+            document.getElementById("adm-pertumbuhan").value = p.pertumbuhan;
+            document.getElementById("adm-kemiskinan").value = p.kemiskinan;
+            document.getElementById("adm-ipm").value = p.ipm;
+            document.getElementById("adm-tpt").value = p.tpt;
+            document.getElementById("adm-gini").value = p.gini;
+
+            document.getElementById("adm-pendapatan").value = p.pendapatan;
+            document.getElementById("adm-pad").value = p.pad;
+            document.getElementById("adm-tkd").value = p.tkd;
+            document.getElementById("adm-belanja").value = p.belanja;
+            document.getElementById("adm-belanja-modal").value = p.belanjaModal;
+        }
+
+        function renderAdminPhotoPreview(src, name) {
+            const box = document.getElementById("adm-foto-preview");
+            if (src) {
+                box.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover">`;
+            } else {
+                box.textContent = getInitials(name);
+            }
+        }
+
+        function handleAdminPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 400;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    tempUploadedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    document.getElementById("adm-foto-url").value = "";
+                    renderAdminPhotoPreview(tempUploadedPhotoDataUrl, document.getElementById("adm-nama-kepala").value);
+                    saveCurrentAdminChanges(true);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateAdminPhotoPreviewFromUrl() {
+            const url = document.getElementById("adm-foto-url").value.trim();
+            tempUploadedPhotoDataUrl = url;
+            renderAdminPhotoPreview(url, document.getElementById("adm-nama-kepala").value);
+        }
+
+        function clearAdminPhoto() {
+            tempUploadedPhotoDataUrl = "";
+            document.getElementById("adm-foto-url").value = "";
+            renderAdminPhotoPreview("", document.getElementById("adm-nama-kepala").value);
+            saveCurrentAdminChanges(true);
+        }
+
+        function renderAdminHeaderLogoPreview(src) {
+            const box = document.getElementById("adm-logo-preview");
+            if (!box) return;
+            if (src) {
+                box.innerHTML = `<img src="${src}" alt="Preview Logo BPKP" class="w-full h-full object-contain">`;
+            } else {
+                box.innerHTML = `<span class="text-[#B84A43] font-extrabold text-sm">BPKP</span>`;
+            }
+        }
+
+        function handleAdminHeaderLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 180;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    appState.headerLogo = canvas.toDataURL("image/png");
+                    document.getElementById("adm-header-logo-url").value = "";
+                    renderAdminHeaderLogoPreview(appState.headerLogo);
+                    renderHeaderLogo();
+                    saveCurrentAdminChanges(true);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateHeaderLogoFromUrl() {
+            const url = document.getElementById("adm-header-logo-url").value.trim();
+            appState.headerLogo = url || DEFAULT_HEADER_LOGO_URL;
+            renderAdminHeaderLogoPreview(appState.headerLogo);
+            renderHeaderLogo();
+        }
+
+        function resetHeaderLogoDefault() {
+            appState.headerLogo = DEFAULT_HEADER_LOGO_URL;
+            document.getElementById("adm-header-logo-url").value = DEFAULT_HEADER_LOGO_URL;
+            renderAdminHeaderLogoPreview(DEFAULT_HEADER_LOGO_URL);
+            renderHeaderLogo();
+            saveCurrentAdminChanges(true);
+        }
+
+        function clearHeaderLogoToText() {
+            appState.headerLogo = "";
+            document.getElementById("adm-header-logo-url").value = "";
+            renderAdminHeaderLogoPreview("");
+            renderHeaderLogo();
+            saveCurrentAdminChanges(true);
+        }
+
+        function toggleNewPemdaForm(forceState) {
+            const bar = document.getElementById("admin-new-pemda-bar");
+            document.getElementById("admin-delete-pemda-bar").classList.add("hidden");
+            const show = forceState !== undefined ? forceState : bar.classList.contains("hidden");
+            if (show) {
+                bar.classList.remove("hidden");
+                document.getElementById("new-pemda-id").value = "";
+                document.getElementById("new-pemda-nama").value = "";
+            } else {
+                bar.classList.add("hidden");
+            }
+        }
+
+        async function executeAddNewPemda() {
+            const rawId = document.getElementById("new-pemda-id").value.trim().toUpperCase().replace(/[^A-Z0-9_]/g, "");
+            const rawNama = document.getElementById("new-pemda-nama").value.trim();
+            const toast = document.getElementById("admin-toast-msg");
+
+            if (!rawId || !rawNama) {
+                toast.textContent = "⚠ Isi Kode Wilayah dan Nama Pemerintah Daerah terlebih dahulu.";
+                toast.className = "text-xs font-bold text-[#C85A53]";
+                return;
+            }
+            if (appState.pemdaList.some(p => p.id === rawId)) {
+                toast.textContent = `⚠ Kode wilayah '${rawId}' sudah digunakan.`;
+                toast.className = "text-xs font-bold text-[#C85A53]";
+                return;
+            }
+
+            const newEntry = {
+                id: rawId,
+                nama: rawNama,
+                jabatanKepala: "Kepala Daerah",
+                namaKepala: "-",
+                wakil: "-",
+                sekda: "-",
+                inspektur: "-",
+                foto: "",
+                bumd: [],
+                opini: "WTP",
+                sakipNilai: 70.00,
+                sakipPredikat: "BB",
+                apip: 3,
+                spip: 3,
+                mcp: 85.00,
+                pdrb: 15.00,
+                pertumbuhan: 5.00,
+                kemiskinan: 4.00,
+                ipm: 75.00,
+                tpt: 1.80,
+                gini: 0.330,
+                pendapatan: 1500.00,
+                pad: 400.00,
+                tkd: 1100.00,
+                belanja: 1550.00,
+                belanjaModal: 250.00
+            };
+
+            appState.pemdaList.push(newEntry);
+            toggleNewPemdaForm(false);
+            showAdminWorkspace();
+            document.getElementById("adminPemdaSelect").value = rawId;
+            loadAdminPemdaForm();
+            await saveDashboardStorage(appState);
+            await syncPemdaPutToCloudflare(newEntry);
+            renderAll();
+            toast.textContent = `✓ Pemda '${rawNama}' berhasil ditambahkan!`;
+            toast.className = "text-xs font-bold text-emerald-700";
+        }
+
+        function requestDeletePemdaConfirmation() {
+            const toast = document.getElementById("admin-toast-msg");
+            if (appState.pemdaList.length <= 1) {
+                toast.textContent = "⚠ Minimal harus tersisa 1 entitas Pemda di dashboard.";
+                toast.className = "text-xs font-bold text-[#C85A53]";
+                return;
+            }
+            const id = document.getElementById("adminPemdaSelect").value;
+            const p = appState.pemdaList.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById("admin-new-pemda-bar").classList.add("hidden");
+            document.getElementById("delete-pemda-msg").textContent = `Yakin ingin menghapus "${p.nama}" beserta seluruh datanya?`;
+            document.getElementById("admin-delete-pemda-bar").classList.remove("hidden");
+        }
+
+        async function executeDeleteSelectedPemda() {
+            const id = document.getElementById("adminPemdaSelect").value;
+            const idx = appState.pemdaList.findIndex(item => item.id === id);
+            document.getElementById("admin-delete-pemda-bar").classList.add("hidden");
+            if (idx === -1 || appState.pemdaList.length <= 1) return;
+
+            const deletedName = appState.pemdaList[idx].nama;
+            appState.pemdaList.splice(idx, 1);
+            showAdminWorkspace();
+            await saveDashboardStorage(appState);
+            await syncPemdaDeleteFromCloudflare(id);
+            renderAll();
+
+            const toast = document.getElementById("admin-toast-msg");
+            toast.textContent = `✓ '${deletedName}' berhasil dihapus dan disimpan.`;
+            toast.className = "text-xs font-bold text-emerald-700";
+        }
+
+        function addAdminBumdRow(nama = "", sektor = "") {
+            const wrap = document.getElementById("adm-bumd-list");
+            const row = document.createElement("div");
+            row.className = "flex flex-col sm:flex-row gap-2 items-center adm-bumd-row";
+            row.innerHTML = `
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama BUMD..." value="${nama}" class="adm-bumd-nama flex-grow w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Sektor (misal: Air Minum)" value="${sektor}" class="adm-bumd-sektor sm:w-48 w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1.5 rounded-lg border border-[#F5D0CD] cursor-pointer shrink-0">Hapus</button>
+            `;
+            wrap.appendChild(row);
+        }
+
+        function renderAdminIsuList() {
+            const wrap = document.getElementById("adm-isu-list");
+            wrap.innerHTML = "";
+            appState.isuStrategis.forEach(isu => addAdminIsuRow(isu.kategori, isu.judul, isu.deskripsi));
+        }
+
+        function addAdminIsuRow(kategori = "", judul = "", deskripsi = "") {
+            const wrap = document.getElementById("adm-isu-list");
+            const row = document.createElement("div");
+            row.className = "bg-white p-3 rounded-lg border border-sky-200 space-y-2 adm-isu-row";
+            row.innerHTML = `
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kategori Isu..." value="${kategori}" class="adm-isu-kat sm:w-52 w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Judul Isu Strategis..." value="${judul}" class="adm-isu-judul flex-grow w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
+                    <button type="button" onclick="this.closest('.adm-isu-row').remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1 rounded border border-[#F5D0CD] cursor-pointer shrink-0">Hapus</button>
+                </div>
+                <textarea rows="2" oninput="autoSaveDraftFromForm()" placeholder="Deskripsi isu pengawasan..." class="adm-isu-desc w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${deskripsi}</textarea>
+            `;
+            wrap.appendChild(row);
+        }
+
+        function autoSaveDraftFromForm() {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                saveCurrentAdminChanges(false);
+            }, 350);
+        }
+
+        async function saveCurrentAdminChanges(showExplicitToast = true) {
+            const id = document.getElementById("adminPemdaSelect").value;
+            const p = appState.pemdaList.find(item => item.id === id);
+            if (p) {
+                const urlVal = document.getElementById("adm-foto-url").value.trim();
+                if (tempUploadedPhotoDataUrl !== null) {
+                    p.foto = tempUploadedPhotoDataUrl;
+                } else if (urlVal) {
+                    p.foto = urlVal;
+                } else if (!p.foto || !p.foto.startsWith("data:")) {
+                    p.foto = "";
+                }
+
+                p.jabatanKepala = document.getElementById("adm-jabatan-kepala").value.trim();
+                p.namaKepala = document.getElementById("adm-nama-kepala").value.trim();
+                p.wakil = document.getElementById("adm-wakil").value.trim();
+                p.sekda = document.getElementById("adm-sekda").value.trim();
+                p.inspektur = document.getElementById("adm-inspektur").value.trim();
+
+                const bumdRows = document.querySelectorAll(".adm-bumd-row");
+                p.bumd = Array.from(bumdRows).map(r => ({
+                    nama: r.querySelector(".adm-bumd-nama").value.trim(),
+                    sektor: r.querySelector(".adm-bumd-sektor").value.trim() || "Umum"
+                })).filter(b => b.nama);
+
+                p.opini = document.getElementById("adm-opini").value;
+                p.sakipNilai = parseFloat(document.getElementById("adm-sakip-nilai").value) || 0;
+                p.sakipPredikat = document.getElementById("adm-sakip-predikat").value;
+                p.apip = parseInt(document.getElementById("adm-apip").value, 10) || 2;
+                p.spip = parseInt(document.getElementById("adm-spip").value, 10) || 2;
+                p.mcp = parseFloat(document.getElementById("adm-mcp").value) || 0;
+
+                p.pdrb = parseFloat(document.getElementById("adm-pdrb").value) || 0;
+                p.pertumbuhan = parseFloat(document.getElementById("adm-pertumbuhan").value) || 0;
+                p.kemiskinan = parseFloat(document.getElementById("adm-kemiskinan").value) || 0;
+                p.ipm = parseFloat(document.getElementById("adm-ipm").value) || 0;
+                p.tpt = parseFloat(document.getElementById("adm-tpt").value) || 0;
+                p.gini = parseFloat(document.getElementById("adm-gini").value) || 0;
+
+                p.pendapatan = parseFloat(document.getElementById("adm-pendapatan").value) || 0;
+                p.pad = parseFloat(document.getElementById("adm-pad").value) || 0;
+                p.tkd = parseFloat(document.getElementById("adm-tkd").value) || 0;
+                p.belanja = parseFloat(document.getElementById("adm-belanja").value) || 0;
+                p.belanjaModal = parseFloat(document.getElementById("adm-belanja-modal").value) || 0;
+            }
+
+            appState.kpi3Sub = document.getElementById("adm-kpi3-sub").value.trim();
+            appState.posturUpdated = document.getElementById("adm-postur-updated").value.trim();
+
+            const newPin = document.getElementById("adm-new-pin").value.trim();
+            if (newPin) appState.adminPin = newPin;
+
+            const isuRows = document.querySelectorAll(".adm-isu-row");
+            appState.isuStrategis = Array.from(isuRows).map(r => ({
+                wilayah: "ALL",
+                kategori: r.querySelector(".adm-isu-kat").value.trim() || "Pengawasan",
+                judul: r.querySelector(".adm-isu-judul").value.trim(),
+                deskripsi: r.querySelector(".adm-isu-desc").value.trim()
+            })).filter(i => i.judul);
+
+            const saved = await saveDashboardStorage(appState);
+            if (p) { await syncPemdaPutToCloudflare(p); }
+            renderAll();
+            updateAdminStorageDiagnostic();
+
+            const toast = document.getElementById("admin-toast-msg");
+            if (showExplicitToast) {
+                toast.textContent = saved
+                    ? "✓ Perubahan berhasil disimpan!"
+                    : "✓ Dashboard diperbarui. Gunakan 'Salin Kode Embed' atau 'Unduh File HTML' untuk menyimpan permanen.";
+                toast.className = "text-xs font-bold text-emerald-700";
+            } else {
+                toast.textContent = "✓ Auto-save tersinkronisasi";
+                toast.className = "text-xs font-semibold text-slate-500";
+            }
+        }
+
+        function updateAdminStorageDiagnostic() {
+            const infoEl = document.getElementById("adm-storage-info");
+            if (!infoEl) return;
+            try {
+                const kb = (new Blob([JSON.stringify(appState)]).size / 1024).toFixed(1);
+                infoEl.textContent = `Ukuran data & foto aktif: ${kb} KB • Tersinkronisasi ke server & browser.`;
+            } catch (e) {
+                infoEl.textContent = "Data aktif siap diekspor ke Kode Embed atau File HTML.";
+            }
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "backup-dashboard-bpkp-bali.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importJsonBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const toast = document.getElementById("admin-toast-msg");
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && Array.isArray(imported.pemdaList)) {
+                        appState = normalizeState(imported, appState);
+                        await saveDashboardStorage(appState);
+                        showAdminWorkspace();
+                        renderAll();
+                        toast.textContent = "✓ Backup JSON berhasil dimuat & disimpan!";
+                        toast.className = "text-xs font-bold text-emerald-700";
+                    } else {
+                        toast.textContent = "⚠ Struktur file JSON tidak sesuai.";
+                        toast.className = "text-xs font-bold text-[#C85A53]";
+                    }
+                } catch (err) {
+                    toast.textContent = "⚠ File JSON tidak valid.";
+                    toast.className = "text-xs font-bold text-[#C85A53]";
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function requestResetConfirmation() {
+            document.getElementById("reset-confirm-bar").classList.remove("hidden");
+        }
+
+        async function executeResetAllDashboardData() {
+            document.getElementById("reset-confirm-bar").classList.add("hidden");
+            await resetDashboardStorage();
+            showAdminWorkspace();
+            renderAll();
+            const toast = document.getElementById("admin-toast-msg");
+            toast.textContent = "✓ Seluruh data dikembalikan ke bawaan awal.";
+            toast.className = "text-xs font-bold text-emerald-700";
+        }
+
+        function buildStandaloneHtmlWithCurrentState() {
+            const clonedDoc = document.documentElement.cloneNode(true);
+
+            // Bersihkan kontainer yang dirender dinamis agar tidak mengganda saat dimuat ulang
+            const clearIds = [
+                "profil-pemda-cards",
+                "table-tatakelola",
+                "detail-pemda-grid",
+                "table-makro",
+                "table-apbd",
+                "isu-strategis-grid",
+                "adm-bumd-list",
+                "adm-isu-list"
+            ];
+            clearIds.forEach(cid => {
+                const el = clonedDoc.querySelector("#" + cid);
+                if (el) el.innerHTML = "";
+            });
+
+            // Sembunyikan modal admin & detail panel pada hasil ekspor
+            const modalEl = clonedDoc.querySelector("#adminModal");
+            if (modalEl) modalEl.classList.add("hidden");
+            const detailEl = clonedDoc.querySelector("#postur-detail-panel");
+            if (detailEl) detailEl.classList.add("hidden");
+
+            // Tanamkan seluruh state terbaru ke tag JSON
+            const embedScript = clonedDoc.querySelector("#bpkp-embedded-state");
+            if (embedScript) {
+                embedScript.textContent = JSON.stringify(appState);
+            }
+
+            return "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+        }
+
+        async function copyGoogleSitesEmbedCode() {
+            await saveCurrentAdminChanges(false);
+            const fullHtml = buildStandaloneHtmlWithCurrentState();
+
+            const toast = document.getElementById("admin-toast-msg");
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = fullHtml;
+            tempTextarea.style.position = "fixed";
+            tempTextarea.style.left = "-9999px";
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                const success = document.execCommand("copy");
+                if (success) {
+                    toast.textContent = "✓ Kode HTML Embed lengkap berhasil disalin!";
+                    toast.className = "text-xs font-bold text-[#0284C7]";
+                } else {
+                    toast.textContent = "⚠ Gagal menyalin otomatis. Gunakan tombol 'Unduh File HTML (.html)'.";
+                    toast.className = "text-xs font-bold text-[#C85A53]";
+                }
+            } catch (err) {
+                toast.textContent = "⚠ Gagal menyalin otomatis. Gunakan tombol 'Unduh File HTML (.html)'.";
+                toast.className = "text-xs font-bold text-[#C85A53]";
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        async function downloadStandaloneHtmlFile() {
+            await saveCurrentAdminChanges(false);
+            const fullHtml = buildStandaloneHtmlWithCurrentState();
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "dashboard-bpkp-bali.html";
+            a.click();
+            URL.revokeObjectURL(url);
+
+            const toast = document.getElementById("admin-toast-msg");
+            toast.textContent = "✓ File HTML mandiri berisi seluruh perubahan & foto berhasil diunduh!";
+            toast.className = "text-xs font-bold text-emerald-700";
+        }
+
+        // Inisialisasi awal saat halaman dibuka
+        document.addEventListener("DOMContentLoaded", async () => {
+            renderAll();
+            await hydrateFromIndexedDBIfNeeded();
+        });
+    </script>
+</body>
+</html>
