@@ -115,7 +115,7 @@
         </div>
     </header>
 
-    <!-- NAVIGASI 4 TAB INTERAKTIF -->
+    <!-- NAVIGASI 5 TAB INTERAKTIF -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 w-full">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5" id="tabContainer">
@@ -585,7 +585,7 @@
                                 Perspektif Pengawasan BPKP
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 mt-1">Poin analisis permasalahan, akar sebab, dan rekomendasi strategis per kabupaten/kota (dapat ditambah, diedit & diperbarui di Halaman Admin)</p>
+                        <p class="text-xs text-slate-500 mt-1">Poin analisis permasalahan, akar sebab per poin, dan rekomendasi strategis per poin per kabupaten/kota (dapat ditambah, diedit & diperbarui di Halaman Admin)</p>
                     </div>
                     <button type="button" onclick="openAdminPariwisataShortcut()" class="inline-flex items-center gap-1.5 bg-[#0284C7] hover:bg-[#0369A1] text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer shrink-0">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
@@ -617,7 +617,7 @@
             <div class="bg-gradient-to-r from-[#B84A43] to-[#0284C7] text-white px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold">Halaman Admin — Pengelolaan Konten Dashboard BPKP Bali</h2>
-                    <p class="text-xs text-sky-100">Tambah, Edit, dan Hapus data Pemda, BUMD, Isu Strategis, Foto & Logo Header secara langsung.</p>
+                    <p class="text-xs text-sky-100">Tambah, Edit, dan Hapus data Pemda, BUMD, Isu Strategis, Evaluasi Per Poin, Foto & Logo Header secara langsung.</p>
                 </div>
                 <button type="button" onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -922,14 +922,14 @@
                             <div id="adm-par-tpk-list" class="space-y-2"></div>
                         </div>
 
-                        <!-- 3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi -->
+                        <!-- 3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi (Per Poin) -->
                         <div class="bg-[#FDF2F2] p-4 rounded-xl border border-[#F5D0CD] space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h4 class="text-xs font-bold text-[#9F3A34] uppercase tracking-wider">3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi</h4>
-                                    <p class="text-[11px] text-slate-600">Tambah, perbarui, atau hapus poin permasalahan, akar sebab, dan rekomendasi pengawasan untuk setiap daerah.</p>
+                                    <h4 class="text-xs font-bold text-[#9F3A34] uppercase tracking-wider">3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi (Per Poin)</h4>
+                                    <p class="text-[11px] text-slate-600">Kelola poin akar sebab dan poin rekomendasi secara terpisah per permasalahan daerah.</p>
                                 </div>
-                                <button type="button" onclick="addAdminEvaluasiPariwisataRow(); autoSaveDraftFromForm();" class="bg-[#C85A53] hover:bg-[#B84A43] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Poin Evaluasi</button>
+                                <button type="button" onclick="addAdminEvaluasiPariwisataRow(); autoSaveDraftFromForm();" class="bg-[#C85A53] hover:bg-[#B84A43] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Blok Evaluasi</button>
                             </div>
                             <div id="adm-par-evaluasi-list" class="space-y-3"></div>
                         </div>
@@ -1420,64 +1420,118 @@
                     wilayahId: "JBR",
                     namaDaerah: "Kabupaten Jembrana",
                     permasalahan: "Tingkat penghunian kamar hotel terendah di Bali (28,07%) dan lama menginap wisatawan masih singkat (hanya transit pelabuhan).",
-                    sebab: "Akses konektivitas jalur darat yang panjang dari pusat bandara serta minimnya paket wisata terintegrasi dan promosi event skala nasional.",
-                    rekomendasi: "Evaluasi efektivitas belanja promosi pariwisata daerah, dorong paket wisata terpadu Bali Barat, dan pastikan belanja infrastruktur pendukung tepat sasaran."
+                    sebab: [
+                        "Akses konektivitas jalur darat yang panjang dari pusat bandara.",
+                        "Minimnya paket wisata terintegrasi dan promosi event skala nasional."
+                    ],
+                    rekomendasi: [
+                        "Evaluasi efektivitas belanja promosi pariwisata daerah.",
+                        "Dorong paket wisata terpadu Bali Barat dan pastikan belanja infrastruktur pendukung tepat sasaran."
+                    ]
                 },
                 {
                     wilayahId: "BGL",
                     namaDaerah: "Kabupaten Bangli",
                     permasalahan: "Okupansi akomodasi menginap masih rendah (29,42%) meskipun kunjungan wisata harian ke kawasan Kintamani dan Penglipuran tinggi.",
-                    sebab: "Wisatawan cenderung melakukan perjalanan pulang-pergi (day-trip) dari Bali Selatan dan tata kelola BUMDes/desa wisata belum optimal mengembangkan amenitas menginap.",
-                    rekomendasi: "Pendampingan tata kelola Dana Desa & BUMDes pariwisata agar aset akomodasi desa berkelanjutan, serta optimalisasi pemungutan retribusi daya tarik wisata."
+                    sebab: [
+                        "Wisatawan cenderung melakukan perjalanan pulang-pergi (day-trip) dari Bali Selatan.",
+                        "Tata kelola BUMDes/desa wisata belum optimal mengembangkan amenitas menginap."
+                    ],
+                    rekomendasi: [
+                        "Pendampingan tata kelola Dana Desa & BUMDes pariwisata agar aset akomodasi desa berkelanjutan.",
+                        "Optimalisasi pemungutan retribusi daya tarik wisata."
+                    ]
                 },
                 {
                     wilayahId: "TBN",
                     namaDaerah: "Kabupaten Tabanan",
                     permasalahan: "TPK akomodasi masih berada di kisaran 30,14% dan terpusat hanya pada beberapa ikon wisata (Tanah Lot/Jatiluwih).",
-                    sebab: "Kurangnya diversifikasi destinasi penyangga berbasis agrowisata dan belum terintegrasinya basis data wajib pajak/retribusi akomodasi non-bintang.",
-                    rekomendasi: "Rekonsiliasi basis data perizinan OSS dengan wajib pajak hotel/restoran daerah serta reviu perencanaan PBJ penataan kawasan agrowisata."
+                    sebab: [
+                        "Kurangnya diversifikasi destinasi penyangga berbasis agrowisata.",
+                        "Belum terintegrasinya basis data wajib pajak/retribusi akomodasi non-bintang."
+                    ],
+                    rekomendasi: [
+                        "Rekonsiliasi basis data perizinan OSS dengan wajib pajak hotel/restoran daerah.",
+                        "Reviu perencanaan PBJ penataan kawasan agrowisata."
+                    ]
                 },
                 {
                     wilayahId: "BLL",
                     namaDaerah: "Kabupaten Buleleng",
                     permasalahan: "Sebaran kunjungan wisatawan ke Bali Utara masih tertinggal dibanding Bali Selatan dan pertumbuhan TPK melambat di luar musim liburan.",
-                    sebab: "Keterbatasan konektivitas transportasi antarkawasan dan belanja kegiatan promosi daerah belum terukur dampaknya terhadap peningkatan lama menginap.",
-                    rekomendasi: "Audit kinerja efektivitas belanja promosi dan pengawalan PBJ proyek strategis infrastruktur pendukung pariwisata Bali Utara."
+                    sebab: [
+                        "Keterbatasan konektivitas transportasi antarkawasan.",
+                        "Belanja kegiatan promosi daerah belum terukur dampaknya terhadap peningkatan lama menginap."
+                    ],
+                    rekomendasi: [
+                        "Audit kinerja efektivitas belanja promosi pariwisata daerah.",
+                        "Pengawalan PBJ proyek strategis infrastruktur pendukung pariwisata Bali Utara."
+                    ]
                 },
                 {
                     wilayahId: "KRA",
                     namaDaerah: "Kabupaten Karangasem",
                     permasalahan: "Tingkat okupansi hotel (36,70%) dan lama tinggal wisatawan belum sebanding dengan potensi wisata bahari dan budaya Bali Timur.",
-                    sebab: "Kualitas sarana prasarana pelabuhan penyeberangan/kawasan pesisir dan tata kelola pengelolaan sampah destinasi masih memerlukan peningkatan.",
-                    rekomendasi: "Evaluasi ketepatan waktu dan mutu pekerjaan fisik destinasi (PHO/FHO) serta penguatan pengendalian internal penerimaan retribusi wisata."
+                    sebab: [
+                        "Kualitas sarana prasarana pelabuhan penyeberangan/kawasan pesisir masih memerlukan peningkatan.",
+                        "Tata kelola pengelolaan sampah destinasi belum optimal."
+                    ],
+                    rekomendasi: [
+                        "Evaluasi ketepatan waktu dan mutu pekerjaan fisik destinasi (PHO/FHO).",
+                        "Penguatan pengendalian internal penerimaan retribusi wisata."
+                    ]
                 },
                 {
                     wilayahId: "KLK",
                     namaDaerah: "Kabupaten Klungkung",
                     permasalahan: "Lonjakan kunjungan ke kawasan kepulauan (Nusa Penida) menimbulkan tekanan infrastruktur jalan, air bersih, dan pengelolaan sampah.",
-                    sebab: "Pertumbuhan akomodasi dan kunjungan belum sepenuhnya diimbangi dengan realisasi belanja modal infrastruktur dasar dan kepatuhan pelaporan pajak PBJT.",
-                    rekomendasi: "Pengawasan realisasi belanja modal infrastruktur kepulauan serta pengujian kepatuhan pelaporan omzet hotel, restoran, dan jasa wisata."
+                    sebab: [
+                        "Pertumbuhan akomodasi dan kunjungan belum sepenuhnya diimbangi realisasi belanja modal infrastruktur dasar.",
+                        "Kepatuhan pelaporan pajak PBJT sektor akomodasi & wisata perlu ditingkatkan."
+                    ],
+                    rekomendasi: [
+                        "Pengawasan realisasi belanja modal infrastruktur kepulauan.",
+                        "Pengujian kepatuhan pelaporan omzet hotel, restoran, dan jasa wisata."
+                    ]
                 },
                 {
                     wilayahId: "BDG",
                     namaDaerah: "Kabupaten Badung",
                     permasalahan: "Kepadatan wisatawan dan okupansi tinggi (66,31%) memicu kemacetan kawasan selatan dan tingginya timbulan sampah pariwisata.",
-                    sebab: "Konsentrasi akomodasi di wilayah selatan sangat tinggi sementara kapasitas TPST dan infrastruktur pengurai lalu lintas masih dalam tahap penguatan.",
-                    rekomendasi: "Evaluasi tata kelola pengelolaan sampah berbasis sumber/TPST, pengawalan PBJ proyek strategis infrastruktur, dan verifikasi akurasi PAD sektor pariwisata."
+                    sebab: [
+                        "Konsentrasi akomodasi di wilayah selatan sangat tinggi.",
+                        "Kapasitas TPST dan infrastruktur pengurai lalu lintas masih dalam tahap penguatan."
+                    ],
+                    rekomendasi: [
+                        "Evaluasi tata kelola pengelolaan sampah berbasis sumber/TPST dan pengawalan PBJ proyek strategis infrastruktur.",
+                        "Verifikasi akurasi PAD sektor pariwisata."
+                    ]
                 },
                 {
                     wilayahId: "GYR",
                     namaDaerah: "Kabupaten Gianyar",
                     permasalahan: "Kepadatan arus wisata budaya di koridor Ubud dan ketimpangan distribusi kunjungan dengan kecamatan penyangga di Gianyar.",
-                    sebab: "Promosi desa wisata penyangga belum merata serta perlunya pemutakhiran data usaha vila dan akomodasi sewa harian.",
-                    rekomendasi: "Pemutakhiran basis data wajib pajak akomodasi non-bintang/vila dan evaluasi efektivitas belanja pengembangan desa wisata penyangga."
+                    sebab: [
+                        "Promosi desa wisata penyangga belum merata.",
+                        "Perlunya pemutakhiran data usaha vila dan akomodasi sewa harian."
+                    ],
+                    rekomendasi: [
+                        "Pemutakhiran basis data wajib pajak akomodasi non-bintang/vila.",
+                        "Evaluasi efektivitas belanja pengembangan desa wisata penyangga."
+                    ]
                 },
                 {
                     wilayahId: "DPS",
                     namaDaerah: "Kota Denpasar",
                     permasalahan: "Peran Kota Denpasar sebagai kota transit dan wisata perkotaan/pelabuhan belum optimal menahan lama menginap wisatawan.",
-                    sebab: "Kurangnya integrasi kalender event budaya/MICE perkotaan dengan paket wisata bahari Sanur dan revitalisasi kawasan heritage.",
-                    rekomendasi: "Evaluasi efektivitas anggaran event/ekonomi kreatif dan pengawasan tata kelola aset/kawasan wisata pesisir Sanur."
+                    sebab: [
+                        "Kurangnya integrasi kalender event budaya/MICE perkotaan dengan paket wisata bahari Sanur.",
+                        "Revitalisasi kawasan heritage masih berjalan bertahap."
+                    ],
+                    rekomendasi: [
+                        "Evaluasi efektivitas anggaran event/ekonomi kreatif.",
+                        "Pengawasan tata kelola aset/kawasan wisata pesisir Sanur."
+                    ]
                 }
             ]
         };
@@ -1511,7 +1565,6 @@
             } catch (e) {}
             return fallback;
         }
-
 
         // =========================================================
         // HELPER ENDPOINT GRANULAR CLOUDFLARE (/api/pemda/:id)
@@ -1603,7 +1656,6 @@
             let serverOk = false;
             let serverLabel = "Server";
 
-            // 1. Prioritas Utama: Simpan ke Cloudflare KV (/api) atau XAMPP PHP (api.php)
             const endpointsToTry = activeServerEndpoint
                 ? [activeServerEndpoint, ...SERVER_API_ENDPOINTS.filter(e => e !== activeServerEndpoint)]
                 : SERVER_API_ENDPOINTS;
@@ -1627,7 +1679,6 @@
                 } catch (err) {}
             }
 
-            // 2. Cadangan Browser (localStorage, window.name, IndexedDB)
             let localOk = false;
             try {
                 localStorage.setItem(STORAGE_KEY_BPKP_BALI, serialized);
@@ -1680,7 +1731,6 @@
         }
 
         async function hydrateFromIndexedDBIfNeeded() {
-            // 1. Selalu cek data terbaru dari server Cloudflare KV (/api) atau PHP (api.php) terlebih dahulu
             for (const endpoint of SERVER_API_ENDPOINTS) {
                 try {
                     const res = await fetch(endpoint + "?t=" + Date.now(), { cache: "no-store" });
@@ -1702,7 +1752,6 @@
                 } catch (e) {}
             }
 
-            // 2. Fallback ke IndexedDB jika localStorage kosong
             try {
                 const rawLocal = localStorage.getItem(STORAGE_KEY_BPKP_BALI);
                 if (rawLocal) return;
@@ -1744,6 +1793,27 @@
             el.className = ok
                 ? "text-[11px] font-semibold text-[#0369A1] bg-[#F0F9FF] px-3 py-1.5 rounded-lg border border-[#BAE6FD] shadow-2xs"
                 : "text-[11px] font-semibold text-[#B84A43] bg-[#FDF2F2] px-3 py-1.5 rounded-lg border border-[#F5D0CD] shadow-2xs";
+        }
+
+        function toPointList(val) {
+            if (Array.isArray(val)) {
+                return val.map(v => String(v || "").trim()).filter(Boolean);
+            }
+            if (typeof val === "string" && val.trim()) {
+                return val
+                    .split(/\r?\n|;\s*/)
+                    .map(s => s.replace(/^[-•*]\s*/, "").trim())
+                    .filter(Boolean);
+            }
+            return [];
+        }
+
+        function escapeAttr(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
         }
 
         // State Aktif
@@ -1834,10 +1904,8 @@
 
                 return `
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 ${topBorderClass} overflow-hidden flex flex-col justify-between transition hover:shadow-md">
-                    <!-- Bagian Atas Kartu (Foto Vertikal Kiri + Identitas & Rincian Pejabat Kanan) -->
                     <div class="${headerTintClass} p-5 border-b border-slate-100">
                         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                            <!-- Kotak Foto Vertikal + Lencana Kode Wilayah -->
                             <div class="relative shrink-0 pb-2.5">
                                 <div class="w-28 h-32 rounded-2xl overflow-hidden shadow-sm border-2 border-white ${photoBoxBgClass}">
                                     ${photoInnerHtml}
@@ -1847,7 +1915,6 @@
                                 </span>
                             </div>
 
-                            <!-- Judul Wilayah + Tabel 4 Baris Pejabat -->
                             <div class="flex-grow w-full">
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">${cleanPemdaTitle}</h3>
@@ -1878,7 +1945,6 @@
                         </div>
                     </div>
 
-                    <!-- Bagian Bawah Kartu: Capaian Tata Kelola & APIP / SPIP + BUMD -->
                     <div class="p-5 bg-white space-y-4">
                         <div>
                             <span class="block text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2.5">
@@ -2238,7 +2304,6 @@
                 ? afirmasiList.map(d => d.namaDaerah.replace(/^Kabupaten\s+|^Kota\s+/i, "")).join(", ")
                 : "Semua daerah di atas 35%";
 
-            // Tabel Triwulan
             const tbodyTw = document.getElementById("table-pariwisata-triwulan");
             if (tbodyTw) {
                 tbodyTw.innerHTML = triwulanList.map((tw, idx) => {
@@ -2257,7 +2322,6 @@
                 }).join("");
             }
 
-            // Tabel TPK per Daerah
             const filteredTpk = (filterVal === "ALL" || filterVal === "PROV")
                 ? allTpkList
                 : allTpkList.filter(d => d.wilayahId === filterVal);
@@ -2275,7 +2339,6 @@
                 `).join("");
             }
 
-            // Kartu Evaluasi Daerah (Permasalahan, Sebab, Rekomendasi)
             const filteredEval = (filterVal === "ALL" || filterVal === "PROV")
                 ? allEvalList
                 : allEvalList.filter(e => e.wilayahId === filterVal || e.wilayahId === "ALL");
@@ -2288,6 +2351,23 @@
                     evalGrid.innerHTML = filteredEval.map(ev => {
                         const tpkMatch = allTpkList.find(t => t.wilayahId === ev.wilayahId);
                         const tpkTag = tpkMatch ? `TPK ${formatNum(tpkMatch.tpkGabungan)}%` : (ev.wilayahId || "BALI");
+
+                        const masalahPoints = toPointList(ev.permasalahan);
+                        const sebabPoints = toPointList(ev.sebab);
+                        const rekomPoints = toPointList(ev.rekomendasi);
+
+                        const masalahHtml = masalahPoints.length > 1
+                            ? `<ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">${masalahPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>`
+                            : `<p class="text-slate-700 leading-relaxed">${masalahPoints[0] || "-"}</p>`;
+
+                        const sebabHtml = sebabPoints.length
+                            ? `<ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">${sebabPoints.map(pt => `<li>${pt}</li>`).join("")}</ul>`
+                            : `<p class="text-slate-400 italic">-</p>`;
+
+                        const rekomHtml = rekomPoints.length
+                            ? `<ol class="list-decimal pl-4 space-y-1 text-slate-700 leading-relaxed font-medium">${rekomPoints.map(pt => `<li>${pt}</li>`).join("")}</ol>`
+                            : `<p class="text-slate-400 italic">-</p>`;
+
                         return `
                         <div class="bg-slate-50/90 rounded-xl p-4 border border-slate-200 hover:border-[#7DD3FC] transition flex flex-col justify-between space-y-3 shadow-2xs">
                             <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
@@ -2296,16 +2376,16 @@
                             </div>
                             <div class="space-y-2.5 text-xs">
                                 <div class="bg-white p-2.5 rounded-lg border border-[#F5D0CD]">
-                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#B84A43] mb-0.5">&bull; Permasalahan</span>
-                                    <p class="text-slate-700 leading-relaxed">${ev.permasalahan}</p>
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#B84A43] mb-1">&bull; Permasalahan</span>
+                                    ${masalahHtml}
                                 </div>
                                 <div class="bg-white p-2.5 rounded-lg border border-amber-200">
-                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-0.5">&bull; Akar Sebab</span>
-                                    <p class="text-slate-700 leading-relaxed">${ev.sebab}</p>
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-1">&bull; Akar Sebab (${sebabPoints.length} Poin)</span>
+                                    ${sebabHtml}
                                 </div>
                                 <div class="bg-white p-2.5 rounded-lg border border-[#BAE6FD]">
-                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#0284C7] mb-0.5">&bull; Rekomendasi Pengawasan</span>
-                                    <p class="text-slate-700 leading-relaxed font-medium">${ev.rekomendasi}</p>
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#0284C7] mb-1">&bull; Rekomendasi Pengawasan (${rekomPoints.length} Poin)</span>
+                                    ${rekomHtml}
                                 </div>
                             </div>
                         </div>`;
@@ -2783,8 +2863,8 @@
             const row = document.createElement("div");
             row.className = "flex flex-col sm:flex-row gap-2 items-center adm-bumd-row";
             row.innerHTML = `
-                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama BUMD..." value="${nama}" class="adm-bumd-nama flex-grow w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
-                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Sektor (misal: Air Minum)" value="${sektor}" class="adm-bumd-sektor sm:w-48 w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama BUMD..." value="${escapeAttr(nama)}" class="adm-bumd-nama flex-grow w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Sektor (misal: Air Minum)" value="${escapeAttr(sektor)}" class="adm-bumd-sektor sm:w-48 w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
                 <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1.5 rounded-lg border border-[#F5D0CD] cursor-pointer shrink-0">Hapus</button>
             `;
             wrap.appendChild(row);
@@ -2802,11 +2882,11 @@
             row.className = "bg-white p-3 rounded-lg border border-sky-200 space-y-2 adm-isu-row";
             row.innerHTML = `
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kategori Isu..." value="${kategori}" class="adm-isu-kat sm:w-52 w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
-                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Judul Isu Strategis..." value="${judul}" class="adm-isu-judul flex-grow w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
+                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kategori Isu..." value="${escapeAttr(kategori)}" class="adm-isu-kat sm:w-52 w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                    <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Judul Isu Strategis..." value="${escapeAttr(judul)}" class="adm-isu-judul flex-grow w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
                     <button type="button" onclick="this.closest('.adm-isu-row').remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1 rounded border border-[#F5D0CD] cursor-pointer shrink-0">Hapus</button>
                 </div>
-                <textarea rows="2" oninput="autoSaveDraftFromForm()" placeholder="Deskripsi isu pengawasan..." class="adm-isu-desc w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${deskripsi}</textarea>
+                <textarea rows="2" oninput="autoSaveDraftFromForm()" placeholder="Deskripsi isu pengawasan..." class="adm-isu-desc w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${escapeAttr(deskripsi)}</textarea>
             `;
             wrap.appendChild(row);
         }
@@ -2835,7 +2915,7 @@
             const row = document.createElement("div");
             row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-sky-200 adm-par-tw-row";
             row.innerHTML = `
-                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Periode (misal: Triwulan IV 2026)" value="${periode}" class="adm-par-tw-periode sm:col-span-4 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Periode (misal: Triwulan IV 2026)" value="${escapeAttr(periode)}" class="adm-par-tw-periode sm:col-span-4 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
                 <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Jumlah Wisman" value="${wisman}" class="adm-par-tw-wisman sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">
                 <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Jumlah Wisnus" value="${wisnus}" class="adm-par-tw-wisnus sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">
                 <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="sm:col-span-2 text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer">Hapus</button>
@@ -2849,8 +2929,8 @@
             const row = document.createElement("div");
             row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-slate-200 adm-par-tpk-row";
             row.innerHTML = `
-                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kode (BDG/DPS/...)" value="${wilayahId}" class="adm-par-tpk-id sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs font-bold uppercase">
-                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama Kabupaten/Kota" value="${namaDaerah}" class="adm-par-tpk-nama sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kode (BDG/DPS/...)" value="${escapeAttr(wilayahId)}" class="adm-par-tpk-id sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs font-bold uppercase">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama Kabupaten/Kota" value="${escapeAttr(namaDaerah)}" class="adm-par-tpk-nama sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
                 <input type="number" step="0.01" oninput="autoSaveDraftFromForm()" placeholder="TPK Gab (%)" value="${tpkGabungan}" title="TPK Gabungan (%)" class="adm-par-tpk-gab sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
                 <input type="number" step="0.01" oninput="autoSaveDraftFromForm()" placeholder="TPK Bintang (%)" value="${tpkBintang}" title="TPK Hotel Berbintang (%)" class="adm-par-tpk-bin sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
                 <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Wisnus Triwulan" value="${wisnusTriwulan}" title="Jumlah Wisnus Triwulan" class="adm-par-tpk-wis sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
@@ -2859,16 +2939,27 @@
             wrap.appendChild(row);
         }
 
-        function addAdminEvaluasiPariwisataRow(wilayahId = "JBR", namaDaerah = "Kabupaten Jembrana", permasalahan = "", sebab = "", rekomendasi = "") {
+        function addAdminSubPointRow(containerEl, placeholderText, valueText = "") {
+            const item = document.createElement("div");
+            item.className = "flex items-start gap-1.5 adm-subpoint-row";
+            item.innerHTML = `
+                <span class="text-xs font-bold text-slate-400 pt-2 select-none">&bull;</span>
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="${escapeAttr(placeholderText)}" value="${escapeAttr(valueText)}" class="adm-subpoint-input flex-grow border border-slate-300 rounded-md px-2.5 py-1.5 text-xs bg-white">
+                <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="text-[11px] font-bold text-[#C85A53] hover:bg-red-50 px-2 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer shrink-0" title="Hapus poin">Hapus</button>
+            `;
+            containerEl.appendChild(item);
+        }
+
+        function addAdminEvaluasiPariwisataRow(wilayahId = "JBR", namaDaerah = "Kabupaten Jembrana", permasalahan = "", sebab = [], rekomendasi = []) {
             const wrap = document.getElementById("adm-par-evaluasi-list");
             if (!wrap) return;
             const pemdaOptions = (appState.pemdaList || []).map(p => {
                 const cleanName = p.nama.replace(/^Pemerintah\s+/i, "");
-                return `<option value="${p.id}" data-nama="${cleanName}" ${p.id === wilayahId ? "selected" : ""}>${cleanName} (${p.id})</option>`;
+                return `<option value="${p.id}" data-nama="${escapeAttr(cleanName)}" ${p.id === wilayahId ? "selected" : ""}>${escapeAttr(cleanName)} (${p.id})</option>`;
             }).join("");
 
             const row = document.createElement("div");
-            row.className = "bg-white p-3.5 rounded-xl border border-[#F5D0CD] space-y-2.5 adm-par-ev-row shadow-2xs";
+            row.className = "bg-white p-3.5 rounded-xl border border-[#F5D0CD] space-y-3 adm-par-ev-row shadow-2xs";
             row.innerHTML = `
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2 flex-grow">
@@ -2877,25 +2968,43 @@
                             ${pemdaOptions}
                             <option value="ALL" data-nama="Seluruh Wilayah Bali" ${wilayahId === "ALL" ? "selected" : ""}>Seluruh Wilayah Bali (ALL)</option>
                         </select>
-                        <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Label Nama Daerah..." value="${namaDaerah}" class="adm-par-ev-nama flex-grow border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                        <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Label Nama Daerah..." value="${escapeAttr(namaDaerah)}" class="adm-par-ev-nama flex-grow border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
                     </div>
-                    <button type="button" onclick="this.closest('.adm-par-ev-row').remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-3 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer shrink-0">Hapus Poin</button>
+                    <button type="button" onclick="this.closest('.adm-par-ev-row').remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-3 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer shrink-0">Hapus Evaluasi</button>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    <div>
-                        <label class="block text-[10px] font-extrabold uppercase text-[#B84A43] mb-1">Permasalahan</label>
-                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Uraian permasalahan pariwisata daerah..." class="adm-par-ev-masalah w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${permasalahan}</textarea>
+
+                <div>
+                    <label class="block text-[10px] font-extrabold uppercase text-[#B84A43] mb-1">Permasalahan</label>
+                    <textarea rows="2" oninput="autoSaveDraftFromForm()" placeholder="Uraian permasalahan pariwisata daerah..." class="adm-par-ev-masalah w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${escapeAttr(Array.isArray(permasalahan) ? permasalahan.join("\n") : (permasalahan || ""))}</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-amber-50/50 p-2.5 rounded-lg border border-amber-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase text-amber-800">Akar Sebab (Per Poin)</span>
+                            <button type="button" onclick="addAdminSubPointRow(this.closest('.adm-par-ev-row').querySelector('.adm-sebab-points'), 'Tulis 1 poin akar sebab...'); autoSaveDraftFromForm();" class="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold px-2 py-1 rounded cursor-pointer">+ Tambah Sebab</button>
+                        </div>
+                        <div class="adm-sebab-points space-y-1.5"></div>
                     </div>
-                    <div>
-                        <label class="block text-[10px] font-extrabold uppercase text-amber-700 mb-1">Akar Sebab</label>
-                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Penyebab utama permasalahan..." class="adm-par-ev-sebab w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${sebab}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-extrabold uppercase text-[#0284C7] mb-1">Rekomendasi Pengawasan</label>
-                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Rekomendasi perbaikan & pengawasan..." class="adm-par-ev-rekom w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${rekomendasi}</textarea>
+
+                    <div class="bg-sky-50/50 p-2.5 rounded-lg border border-[#BAE6FD] space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase text-[#0369A1]">Rekomendasi Pengawasan (Per Poin)</span>
+                            <button type="button" onclick="addAdminSubPointRow(this.closest('.adm-par-ev-row').querySelector('.adm-rekom-points'), 'Tulis 1 poin rekomendasi...'); autoSaveDraftFromForm();" class="bg-[#0284C7] hover:bg-[#0369A1] text-white text-[10px] font-bold px-2 py-1 rounded cursor-pointer">+ Tambah Rekomendasi</button>
+                        </div>
+                        <div class="adm-rekom-points space-y-1.5"></div>
                     </div>
                 </div>
             `;
+
+            const sebabContainer = row.querySelector(".adm-sebab-points");
+            const rekomContainer = row.querySelector(".adm-rekom-points");
+            const sebabArr = toPointList(sebab);
+            const rekomArr = toPointList(rekom);
+
+            (sebabArr.length ? sebabArr : [""]).forEach(pt => addAdminSubPointRow(sebabContainer, "Tulis 1 poin akar sebab...", pt));
+            (rekomArr.length ? rekomArr : [""]).forEach(pt => addAdminSubPointRow(rekomContainer, "Tulis 1 poin rekomendasi...", pt));
+
             wrap.appendChild(row);
         }
 
@@ -2995,13 +3104,23 @@
             }
 
             const evRows = document.querySelectorAll(".adm-par-ev-row");
-            appState.pariwisataEvaluasi = Array.from(evRows).map(r => ({
-                wilayahId: r.querySelector(".adm-par-ev-id").value.trim(),
-                namaDaerah: r.querySelector(".adm-par-ev-nama").value.trim() || "Wilayah Bali",
-                permasalahan: r.querySelector(".adm-par-ev-masalah").value.trim(),
-                sebab: r.querySelector(".adm-par-ev-sebab").value.trim(),
-                rekomendasi: r.querySelector(".adm-par-ev-rekom").value.trim()
-            })).filter(e => e.permasalahan || e.sebab || e.rekomendasi);
+            appState.pariwisataEvaluasi = Array.from(evRows).map(r => {
+                const sebabPoints = Array.from(r.querySelectorAll(".adm-sebab-points .adm-subpoint-input"))
+                    .map(inp => inp.value.trim())
+                    .filter(Boolean);
+                const rekomPoints = Array.from(r.querySelectorAll(".adm-rekom-points .adm-subpoint-input"))
+                    .map(inp => inp.value.trim())
+                    .filter(Boolean);
+                const masalahText = r.querySelector(".adm-par-ev-masalah").value.trim();
+
+                return {
+                    wilayahId: r.querySelector(".adm-par-ev-id").value.trim(),
+                    namaDaerah: r.querySelector(".adm-par-ev-nama").value.trim() || "Wilayah Bali",
+                    permasalahan: masalahText,
+                    sebab: sebabPoints,
+                    rekomendasi: rekomPoints
+                };
+            }).filter(e => e.permasalahan || e.sebab.length || e.rekomendasi.length);
 
             const saved = await saveDashboardStorage(appState);
             if (p) { await syncPemdaPutToCloudflare(p); }
@@ -3085,7 +3204,6 @@
         function buildStandaloneHtmlWithCurrentState() {
             const clonedDoc = document.documentElement.cloneNode(true);
 
-            // Bersihkan kontainer yang dirender dinamis agar tidak mengganda saat dimuat ulang
             const clearIds = [
                 "profil-pemda-cards",
                 "table-tatakelola",
@@ -3107,13 +3225,11 @@
                 if (el) el.innerHTML = "";
             });
 
-            // Sembunyikan modal admin & detail panel pada hasil ekspor
             const modalEl = clonedDoc.querySelector("#adminModal");
             if (modalEl) modalEl.classList.add("hidden");
             const detailEl = clonedDoc.querySelector("#postur-detail-panel");
             if (detailEl) detailEl.classList.add("hidden");
 
-            // Tanamkan seluruh state terbaru ke tag JSON
             const embedScript = clonedDoc.querySelector("#bpkp-embedded-state");
             if (embedScript) {
                 embedScript.textContent = JSON.stringify(appState);
