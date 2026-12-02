@@ -131,6 +131,9 @@
                 <button type="button" onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn tab-inactive px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
                     4. Keuangan Daerah & Isu Strategis
                 </button>
+                <button type="button" onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn tab-inactive px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border shadow-sm cursor-pointer">
+                    5. Pariwisata Bali & Evaluasi Daerah
+                </button>
             </div>
             <div id="storage-status-pill" class="text-[11px] font-medium text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-sky-200/80 shadow-2xs">
                 Penyimpanan: Memuat...
@@ -454,6 +457,146 @@
             </div>
         </section>
 
+        <!-- ========================================================= -->
+        <!-- TAB 5: PARIWISATA BALI & EVALUASI PENGEMBANGAN DAERAH     -->
+        <!-- ========================================================= -->
+        <section id="tab5" class="tab-content hidden space-y-5">
+            <!-- Header Banner Tab 5 -->
+            <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-sky-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-800">Kinerja Pariwisata Provinsi Bali & Evaluasi Pengembangan Daerah</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi Wisman & Wisnus per Triwulan, Tingkat Penghunian Kamar (TPK) Hotel per Kabupaten/Kota, serta Evaluasi Permasalahan, Sebab & Rekomendasi Pengawasan</p>
+                </div>
+                <span id="pariwisata-periode-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD] shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+                    <span>Data Triwulan Terakhir 2026</span>
+                </span>
+            </div>
+
+            <!-- Baris 1: 4 Kartu KPI Triwulan Terakhir -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD] border-t-4 border-t-[#C85A53] flex flex-col justify-between">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="par-kpi1-label">WISMAN TRIWULAN TERAKHIR</span>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#B84A43]" id="par-kpi1-val">2.033.972</span>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600" id="par-kpi1-sub">Kunjungan Langsung • Triwulan III 2026</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80 border-t-4 border-t-[#0284C7] flex flex-col justify-between">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="par-kpi2-label">WISNUS TRIWULAN TERAKHIR</span>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#0284C7]" id="par-kpi2-val">6.185.420</span>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600" id="par-kpi2-sub">Perjalanan Domestik • Triwulan III 2026</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80 border-t-4 border-t-[#38BDF8] flex flex-col justify-between">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="par-kpi3-label">TPK HOTEL BERBINTANG</span>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-800" id="par-kpi3-val">67,29%</span>
+                    </div>
+                    <span class="text-xs font-semibold text-[#0284C7]" id="par-kpi3-sub">Non-Bintang: 42,53% (Rata-rata Bali)</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD] border-t-4 border-t-[#C85A53] flex flex-col justify-between">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase" id="par-kpi4-label">DAERAH PERLU AFIRMASI (&lt;35%)</span>
+                    <div class="my-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#B84A43]" id="par-kpi4-val">3 Daerah</span>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600" id="par-kpi4-sub">Tabanan, Bangli, Jembrana</span>
+                </div>
+            </div>
+
+            <!-- Baris 2: Grafik Wisman & Wisnus per Triwulan + Grafik TPK per Daerah -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800">Jumlah Wisman & Wisnus per Triwulan (Bali)</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E0F2FE] text-[#0284C7]">Per Triwulan</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Perbandingan kedatangan Wisatawan Mancanegara (Wisman) & perjalanan Wisatawan Nusantara (Wisnus)</p>
+                    <div class="h-64">
+                        <canvas id="pariwisataTriwulanChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-[#F5D0CD]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800">Tingkat Penghunian Kamar (TPK) Hotel per Daerah (%)</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F2] text-[#B84A43]">Per Kab/Kota</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Persentase okupansi akomodasi per kabupaten/kota di Provinsi Bali (dapat difilter di atas)</p>
+                    <div class="h-64">
+                        <canvas id="tpkDaerahChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 3: Tabel Rekap Data Triwulan & Tabel TPK per Daerah -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Tabel Triwulan -->
+                <div class="lg:col-span-5 bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-1">Tabel Data Wisman & Wisnus per Triwulan</h3>
+                    <p class="text-xs text-slate-500 mb-3">Data historis & triwulan terakhir (diperbarui melalui Halaman Admin)</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#F0F9FF] border-y border-[#BAE6FD] text-[11px] font-bold text-[#0369A1] uppercase">
+                                    <th class="py-2.5 px-3">Periode Triwulan</th>
+                                    <th class="py-2.5 px-3 text-right">Wisman</th>
+                                    <th class="py-2.5 px-3 text-right">Wisnus</th>
+                                    <th class="py-2.5 px-3 text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-pariwisata-triwulan" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabel TPK & Kunjungan per Daerah -->
+                <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-sky-200/80">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-1">Capaian TPK Hotel & Wisnus per Kabupaten/Kota</h3>
+                    <p class="text-xs text-slate-500 mb-3">Klasifikasi klaster serapan okupansi hotel untuk penentuan prioritas pengawasan daerah</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#F0F9FF] border-y border-[#BAE6FD] text-[11px] font-bold text-[#0369A1] uppercase">
+                                    <th class="py-2.5 px-3">Kabupaten / Kota</th>
+                                    <th class="py-2.5 px-3 text-center">TPK Gabungan (%)</th>
+                                    <th class="py-2.5 px-3 text-center">TPK Bintang (%)</th>
+                                    <th class="py-2.5 px-3 text-right">Wisnus Triwulan</th>
+                                    <th class="py-2.5 px-3 text-center">Status Klaster</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-tpk-daerah" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 4: Poin Evaluasi Permasalahan, Sebab & Rekomendasi per Daerah -->
+            <div class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-[#F5D0CD]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base font-bold text-slate-800">Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi Peningkatan Pariwisata</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD]">
+                                Perspektif Pengawasan BPKP
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Poin analisis permasalahan, akar sebab, dan rekomendasi strategis per kabupaten/kota (dapat ditambah, diedit & diperbarui di Halaman Admin)</p>
+                    </div>
+                    <button type="button" onclick="openAdminPariwisataShortcut()" class="inline-flex items-center gap-1.5 bg-[#0284C7] hover:bg-[#0369A1] text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        Kelola Evaluasi di Admin
+                    </button>
+                </div>
+
+                <div id="pariwisata-evaluasi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -516,8 +659,11 @@
                         <button type="button" onclick="switchAdminTab('adm-tab4')" id="btn-adm-tab4" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
                             D. Keuangan APBD & Isu Strategis
                         </button>
+                        <button type="button" onclick="switchAdminTab('adm-tab6')" id="btn-adm-tab6" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
+                            E. Pariwisata & Evaluasi Daerah
+                        </button>
                         <button type="button" onclick="switchAdminTab('adm-tab5')" id="btn-adm-tab5" class="admin-subtab-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer">
-                            E. Pengaturan, Backup & Embed
+                            F. Pengaturan, Backup & Embed
                         </button>
                     </div>
 
@@ -747,6 +893,45 @@
                                 <button type="button" onclick="addAdminIsuRow(); autoSaveDraftFromForm();" class="bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Isu Strategis</button>
                             </div>
                             <div id="adm-isu-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-TAB F (ID: adm-tab6): DATA PARIWISATA BALI & EVALUASI DAERAH -->
+                    <div id="adm-tab6" class="admin-section hidden space-y-4">
+                        <!-- 1. Data Wisman & Wisnus per Triwulan -->
+                        <div class="bg-[#F0F9FF] p-4 rounded-xl border border-[#BAE6FD] space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-xs font-bold text-[#0369A1] uppercase tracking-wider">1. Data Jumlah Wisman & Wisnus per Triwulan (Provinsi Bali)</h4>
+                                    <p class="text-[11px] text-slate-500">Baris paling bawah otomatis menjadi data Triwulan Terakhir pada kartu KPI Tab 5.</p>
+                                </div>
+                                <button type="button" onclick="addAdminTriwulanRow(); autoSaveDraftFromForm();" class="bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Triwulan</button>
+                            </div>
+                            <div id="adm-par-triwulan-list" class="space-y-2"></div>
+                        </div>
+
+                        <!-- 2. Data TPK Hotel & Wisnus per Kabupaten/Kota -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">2. Tingkat Penghunian Kamar (TPK) & Wisnus per Daerah</h4>
+                                    <p class="text-[11px] text-slate-500">Edit persentase TPK Gabungan, TPK Hotel Berbintang, dan volume Wisnus triwulan per kabupaten/kota.</p>
+                                </div>
+                                <button type="button" onclick="addAdminTpkDaerahRow(); autoSaveDraftFromForm();" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Daerah</button>
+                            </div>
+                            <div id="adm-par-tpk-list" class="space-y-2"></div>
+                        </div>
+
+                        <!-- 3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi -->
+                        <div class="bg-[#FDF2F2] p-4 rounded-xl border border-[#F5D0CD] space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-xs font-bold text-[#9F3A34] uppercase tracking-wider">3. Evaluasi Daerah: Permasalahan, Sebab & Rekomendasi</h4>
+                                    <p class="text-[11px] text-slate-600">Tambah, perbarui, atau hapus poin permasalahan, akar sebab, dan rekomendasi pengawasan untuk setiap daerah.</p>
+                                </div>
+                                <button type="button" onclick="addAdminEvaluasiPariwisataRow(); autoSaveDraftFromForm();" class="bg-[#C85A53] hover:bg-[#B84A43] text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Tambah Poin Evaluasi</button>
+                            </div>
+                            <div id="adm-par-evaluasi-list" class="space-y-3"></div>
                         </div>
                     </div>
 
@@ -1213,6 +1398,87 @@
                     judul: "Pengawasan Perencanaan & Pelaksanaan PBJ Strategis Daerah",
                     deskripsi: "Reviu HPS, pemanfaatan e-Katalog lokal/PDN, serta mitigasi risiko keterlambatan proyek fisik strategis daerah."
                 }
+            ],
+            pariwisataTriwulan: [
+                { periode: "Triwulan I 2026", wisman: 1482450, wisnus: 5640210 },
+                { periode: "Triwulan II 2026", wisman: 1736592, wisnus: 5912840 },
+                { periode: "Triwulan III 2026", wisman: 2033972, wisnus: 6185420 }
+            ],
+            pariwisataTpkDaerah: [
+                { wilayahId: "BDG", namaDaerah: "Kabupaten Badung", tpkGabungan: 66.31, tpkBintang: 69.85, wisnusTriwulan: 1685400 },
+                { wilayahId: "DPS", namaDaerah: "Kota Denpasar", tpkGabungan: 54.20, tpkBintang: 61.40, wisnusTriwulan: 1420300 },
+                { wilayahId: "GYR", namaDaerah: "Kabupaten Gianyar", tpkGabungan: 48.76, tpkBintang: 56.12, wisnusTriwulan: 945200 },
+                { wilayahId: "KLK", namaDaerah: "Kabupaten Klungkung", tpkGabungan: 40.06, tpkBintang: 47.30, wisnusTriwulan: 482100 },
+                { wilayahId: "KRA", namaDaerah: "Kabupaten Karangasem", tpkGabungan: 36.70, tpkBintang: 44.15, wisnusTriwulan: 412600 },
+                { wilayahId: "BLL", namaDaerah: "Kabupaten Buleleng", tpkGabungan: 35.80, tpkBintang: 42.90, wisnusTriwulan: 468500 },
+                { wilayahId: "TBN", namaDaerah: "Kabupaten Tabanan", tpkGabungan: 30.14, tpkBintang: 39.20, wisnusTriwulan: 356200 },
+                { wilayahId: "BGL", namaDaerah: "Kabupaten Bangli", tpkGabungan: 29.42, tpkBintang: 36.50, wisnusTriwulan: 224800 },
+                { wilayahId: "JBR", namaDaerah: "Kabupaten Jembrana", tpkGabungan: 28.07, tpkBintang: 34.80, wisnusTriwulan: 190320 }
+            ],
+            pariwisataEvaluasi: [
+                {
+                    wilayahId: "JBR",
+                    namaDaerah: "Kabupaten Jembrana",
+                    permasalahan: "Tingkat penghunian kamar hotel terendah di Bali (28,07%) dan lama menginap wisatawan masih singkat (hanya transit pelabuhan).",
+                    sebab: "Akses konektivitas jalur darat yang panjang dari pusat bandara serta minimnya paket wisata terintegrasi dan promosi event skala nasional.",
+                    rekomendasi: "Evaluasi efektivitas belanja promosi pariwisata daerah, dorong paket wisata terpadu Bali Barat, dan pastikan belanja infrastruktur pendukung tepat sasaran."
+                },
+                {
+                    wilayahId: "BGL",
+                    namaDaerah: "Kabupaten Bangli",
+                    permasalahan: "Okupansi akomodasi menginap masih rendah (29,42%) meskipun kunjungan wisata harian ke kawasan Kintamani dan Penglipuran tinggi.",
+                    sebab: "Wisatawan cenderung melakukan perjalanan pulang-pergi (day-trip) dari Bali Selatan dan tata kelola BUMDes/desa wisata belum optimal mengembangkan amenitas menginap.",
+                    rekomendasi: "Pendampingan tata kelola Dana Desa & BUMDes pariwisata agar aset akomodasi desa berkelanjutan, serta optimalisasi pemungutan retribusi daya tarik wisata."
+                },
+                {
+                    wilayahId: "TBN",
+                    namaDaerah: "Kabupaten Tabanan",
+                    permasalahan: "TPK akomodasi masih berada di kisaran 30,14% dan terpusat hanya pada beberapa ikon wisata (Tanah Lot/Jatiluwih).",
+                    sebab: "Kurangnya diversifikasi destinasi penyangga berbasis agrowisata dan belum terintegrasinya basis data wajib pajak/retribusi akomodasi non-bintang.",
+                    rekomendasi: "Rekonsiliasi basis data perizinan OSS dengan wajib pajak hotel/restoran daerah serta reviu perencanaan PBJ penataan kawasan agrowisata."
+                },
+                {
+                    wilayahId: "BLL",
+                    namaDaerah: "Kabupaten Buleleng",
+                    permasalahan: "Sebaran kunjungan wisatawan ke Bali Utara masih tertinggal dibanding Bali Selatan dan pertumbuhan TPK melambat di luar musim liburan.",
+                    sebab: "Keterbatasan konektivitas transportasi antarkawasan dan belanja kegiatan promosi daerah belum terukur dampaknya terhadap peningkatan lama menginap.",
+                    rekomendasi: "Audit kinerja efektivitas belanja promosi dan pengawalan PBJ proyek strategis infrastruktur pendukung pariwisata Bali Utara."
+                },
+                {
+                    wilayahId: "KRA",
+                    namaDaerah: "Kabupaten Karangasem",
+                    permasalahan: "Tingkat okupansi hotel (36,70%) dan lama tinggal wisatawan belum sebanding dengan potensi wisata bahari dan budaya Bali Timur.",
+                    sebab: "Kualitas sarana prasarana pelabuhan penyeberangan/kawasan pesisir dan tata kelola pengelolaan sampah destinasi masih memerlukan peningkatan.",
+                    rekomendasi: "Evaluasi ketepatan waktu dan mutu pekerjaan fisik destinasi (PHO/FHO) serta penguatan pengendalian internal penerimaan retribusi wisata."
+                },
+                {
+                    wilayahId: "KLK",
+                    namaDaerah: "Kabupaten Klungkung",
+                    permasalahan: "Lonjakan kunjungan ke kawasan kepulauan (Nusa Penida) menimbulkan tekanan infrastruktur jalan, air bersih, dan pengelolaan sampah.",
+                    sebab: "Pertumbuhan akomodasi dan kunjungan belum sepenuhnya diimbangi dengan realisasi belanja modal infrastruktur dasar dan kepatuhan pelaporan pajak PBJT.",
+                    rekomendasi: "Pengawasan realisasi belanja modal infrastruktur kepulauan serta pengujian kepatuhan pelaporan omzet hotel, restoran, dan jasa wisata."
+                },
+                {
+                    wilayahId: "BDG",
+                    namaDaerah: "Kabupaten Badung",
+                    permasalahan: "Kepadatan wisatawan dan okupansi tinggi (66,31%) memicu kemacetan kawasan selatan dan tingginya timbulan sampah pariwisata.",
+                    sebab: "Konsentrasi akomodasi di wilayah selatan sangat tinggi sementara kapasitas TPST dan infrastruktur pengurai lalu lintas masih dalam tahap penguatan.",
+                    rekomendasi: "Evaluasi tata kelola pengelolaan sampah berbasis sumber/TPST, pengawalan PBJ proyek strategis infrastruktur, dan verifikasi akurasi PAD sektor pariwisata."
+                },
+                {
+                    wilayahId: "GYR",
+                    namaDaerah: "Kabupaten Gianyar",
+                    permasalahan: "Kepadatan arus wisata budaya di koridor Ubud dan ketimpangan distribusi kunjungan dengan kecamatan penyangga di Gianyar.",
+                    sebab: "Promosi desa wisata penyangga belum merata serta perlunya pemutakhiran data usaha vila dan akomodasi sewa harian.",
+                    rekomendasi: "Pemutakhiran basis data wajib pajak akomodasi non-bintang/vila dan evaluasi efektivitas belanja pengembangan desa wisata penyangga."
+                },
+                {
+                    wilayahId: "DPS",
+                    namaDaerah: "Kota Denpasar",
+                    permasalahan: "Peran Kota Denpasar sebagai kota transit dan wisata perkotaan/pelabuhan belum optimal menahan lama menginap wisatawan.",
+                    sebab: "Kurangnya integrasi kalender event budaya/MICE perkotaan dengan paket wisata bahari Sanur dan revitalisasi kawasan heritage.",
+                    rekomendasi: "Evaluasi efektivitas anggaran event/ekonomi kreatif dan pengawasan tata kelola aset/kawasan wisata pesisir Sanur."
+                }
             ]
         };
 
@@ -1227,7 +1493,10 @@
                 kpi3Sub: parsed.kpi3Sub || fallback.kpi3Sub,
                 posturUpdated: parsed.posturUpdated || fallback.posturUpdated,
                 pemdaList: Array.isArray(parsed.pemdaList) && parsed.pemdaList.length ? parsed.pemdaList : fallback.pemdaList,
-                isuStrategis: Array.isArray(parsed.isuStrategis) ? parsed.isuStrategis : fallback.isuStrategis
+                isuStrategis: Array.isArray(parsed.isuStrategis) ? parsed.isuStrategis : fallback.isuStrategis,
+                pariwisataTriwulan: Array.isArray(parsed.pariwisataTriwulan) && parsed.pariwisataTriwulan.length ? parsed.pariwisataTriwulan : fallback.pariwisataTriwulan,
+                pariwisataTpkDaerah: Array.isArray(parsed.pariwisataTpkDaerah) && parsed.pariwisataTpkDaerah.length ? parsed.pariwisataTpkDaerah : fallback.pariwisataTpkDaerah,
+                pariwisataEvaluasi: Array.isArray(parsed.pariwisataEvaluasi) ? parsed.pariwisataEvaluasi : fallback.pariwisataEvaluasi
             };
         }
 
@@ -1483,6 +1752,8 @@
         let activePosturFilter = "ALL";
         let kemiskinanChartInstance = null;
         let ipmChartInstance = null;
+        let pariwisataTriwulanChartInstance = null;
+        let tpkDaerahChartInstance = null;
         let isAdminAuthenticated = false;
         let tempUploadedPhotoDataUrl = null;
         let autoSaveTimer = null;
@@ -1506,6 +1777,9 @@
 
             if (tabId === "tab3") {
                 renderCharts();
+            }
+            if (tabId === "tab5") {
+                renderPariwisataCharts();
             }
         }
 
@@ -1921,6 +2195,211 @@
             `).join("");
         }
 
+        // =========================================================
+        // RENDER TAB 5: PARIWISATA BALI & EVALUASI DAERAH
+        // =========================================================
+        function formatInt(num) {
+            return Math.round(Number(num || 0)).toLocaleString("id-ID");
+        }
+
+        function getKlasterTpkBadge(tpkVal) {
+            const v = Number(tpkVal || 0);
+            if (v >= 50) {
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Tinggi (&ge;50%)</span>`;
+            } else if (v >= 35) {
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-[#0284C7] border border-sky-200">Menengah (35-49%)</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FDF2F2] text-[#B84A43] border border-[#F5D0CD]">Perlu Afirmasi (&lt;35%)</span>`;
+        }
+
+        function renderTab5() {
+            const filterVal = document.getElementById("wilayahFilter").value;
+            const triwulanList = appState.pariwisataTriwulan || [];
+            const allTpkList = appState.pariwisataTpkDaerah || [];
+            const allEvalList = appState.pariwisataEvaluasi || [];
+
+            const latestTw = triwulanList.length ? triwulanList[triwulanList.length - 1] : { periode: "-", wisman: 0, wisnus: 0 };
+            document.getElementById("pariwisata-periode-badge").innerHTML = `<span class="w-2 h-2 rounded-full bg-[#0284C7]"></span><span>Data Terakhir: ${latestTw.periode}</span>`;
+
+            document.getElementById("par-kpi1-val").textContent = formatInt(latestTw.wisman);
+            document.getElementById("par-kpi1-sub").textContent = `Kunjungan Langsung • ${latestTw.periode}`;
+
+            document.getElementById("par-kpi2-val").textContent = formatInt(latestTw.wisnus);
+            document.getElementById("par-kpi2-sub").textContent = `Perjalanan Domestik • ${latestTw.periode}`;
+
+            const avgTpkGab = allTpkList.length ? allTpkList.reduce((s, d) => s + Number(d.tpkGabungan || 0), 0) / allTpkList.length : 0;
+            const avgTpkBintang = allTpkList.length ? allTpkList.reduce((s, d) => s + Number(d.tpkBintang || 0), 0) / allTpkList.length : 0;
+            document.getElementById("par-kpi3-val").textContent = `${formatNum(avgTpkBintang)}%`;
+            document.getElementById("par-kpi3-sub").textContent = `Rata-rata Gabungan Kab/Kota: ${formatNum(avgTpkGab)}%`;
+
+            const afirmasiList = allTpkList.filter(d => Number(d.tpkGabungan || 0) < 35);
+            document.getElementById("par-kpi4-val").textContent = `${afirmasiList.length} Daerah`;
+            document.getElementById("par-kpi4-sub").textContent = afirmasiList.length
+                ? afirmasiList.map(d => d.namaDaerah.replace(/^Kabupaten\s+|^Kota\s+/i, "")).join(", ")
+                : "Semua daerah di atas 35%";
+
+            // Tabel Triwulan
+            const tbodyTw = document.getElementById("table-pariwisata-triwulan");
+            if (tbodyTw) {
+                tbodyTw.innerHTML = triwulanList.map((tw, idx) => {
+                    const isLast = idx === triwulanList.length - 1;
+                    const total = Number(tw.wisman || 0) + Number(tw.wisnus || 0);
+                    return `
+                    <tr class="${isLast ? 'bg-sky-50/70 font-semibold' : 'hover:bg-slate-50'} transition">
+                        <td class="py-2.5 px-3 font-bold text-slate-800">
+                            ${tw.periode}
+                            ${isLast ? '<span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#0284C7] text-white">Terbaru</span>' : ''}
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-bold text-[#B84A43]">${formatInt(tw.wisman)}</td>
+                        <td class="py-2.5 px-3 text-right font-bold text-[#0284C7]">${formatInt(tw.wisnus)}</td>
+                        <td class="py-2.5 px-3 text-right font-bold text-slate-800">${formatInt(total)}</td>
+                    </tr>`;
+                }).join("");
+            }
+
+            // Tabel TPK per Daerah
+            const filteredTpk = (filterVal === "ALL" || filterVal === "PROV")
+                ? allTpkList
+                : allTpkList.filter(d => d.wilayahId === filterVal);
+
+            const tbodyTpk = document.getElementById("table-tpk-daerah");
+            if (tbodyTpk) {
+                tbodyTpk.innerHTML = filteredTpk.map(d => `
+                    <tr class="hover:bg-sky-50/50 transition">
+                        <td class="py-2.5 px-3 font-bold text-slate-800">${d.namaDaerah}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-[#B84A43]">${formatNum(d.tpkGabungan)}%</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#0284C7]">${formatNum(d.tpkBintang)}%</td>
+                        <td class="py-2.5 px-3 text-right font-semibold text-slate-700">${formatInt(d.wisnusTriwulan)}</td>
+                        <td class="py-2.5 px-3 text-center">${getKlasterTpkBadge(d.tpkGabungan)}</td>
+                    </tr>
+                `).join("");
+            }
+
+            // Kartu Evaluasi Daerah (Permasalahan, Sebab, Rekomendasi)
+            const filteredEval = (filterVal === "ALL" || filterVal === "PROV")
+                ? allEvalList
+                : allEvalList.filter(e => e.wilayahId === filterVal || e.wilayahId === "ALL");
+
+            const evalGrid = document.getElementById("pariwisata-evaluasi-grid");
+            if (evalGrid) {
+                if (!filteredEval.length) {
+                    evalGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada poin evaluasi untuk wilayah ini. Tambahkan melalui Halaman Admin &rarr; Tab E. Pariwisata &amp; Evaluasi Daerah.</div>`;
+                } else {
+                    evalGrid.innerHTML = filteredEval.map(ev => {
+                        const tpkMatch = allTpkList.find(t => t.wilayahId === ev.wilayahId);
+                        const tpkTag = tpkMatch ? `TPK ${formatNum(tpkMatch.tpkGabungan)}%` : (ev.wilayahId || "BALI");
+                        return `
+                        <div class="bg-slate-50/90 rounded-xl p-4 border border-slate-200 hover:border-[#7DD3FC] transition flex flex-col justify-between space-y-3 shadow-2xs">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-800">${ev.namaDaerah}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#E0F2FE] text-[#0284C7] shrink-0">${tpkTag}</span>
+                            </div>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="bg-white p-2.5 rounded-lg border border-[#F5D0CD]">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#B84A43] mb-0.5">&bull; Permasalahan</span>
+                                    <p class="text-slate-700 leading-relaxed">${ev.permasalahan}</p>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-amber-200">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-0.5">&bull; Akar Sebab</span>
+                                    <p class="text-slate-700 leading-relaxed">${ev.sebab}</p>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-[#BAE6FD]">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#0284C7] mb-0.5">&bull; Rekomendasi Pengawasan</span>
+                                    <p class="text-slate-700 leading-relaxed font-medium">${ev.rekomendasi}</p>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join("");
+                }
+            }
+
+            if (!document.getElementById("tab5").classList.contains("hidden")) {
+                renderPariwisataCharts();
+            }
+        }
+
+        function renderPariwisataCharts() {
+            const triwulanList = appState.pariwisataTriwulan || [];
+            const ctxTw = document.getElementById("pariwisataTriwulanChart");
+            if (ctxTw) {
+                if (pariwisataTriwulanChartInstance) pariwisataTriwulanChartInstance.destroy();
+                pariwisataTriwulanChartInstance = new Chart(ctxTw, {
+                    type: "bar",
+                    data: {
+                        labels: triwulanList.map(t => t.periode),
+                        datasets: [
+                            {
+                                label: "Wisatawan Mancanegara (Wisman)",
+                                data: triwulanList.map(t => Number(t.wisman || 0)),
+                                backgroundColor: "#C85A53",
+                                borderRadius: 6
+                            },
+                            {
+                                label: "Wisatawan Nusantara (Wisnus)",
+                                data: triwulanList.map(t => Number(t.wisnus || 0)),
+                                backgroundColor: "#0284C7",
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+                        },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+
+            const filterVal = document.getElementById("wilayahFilter").value;
+            const allTpkList = appState.pariwisataTpkDaerah || [];
+            const chartTpkList = (filterVal === "ALL" || filterVal === "PROV")
+                ? allTpkList
+                : allTpkList.filter(d => d.wilayahId === filterVal);
+
+            const ctxTpk = document.getElementById("tpkDaerahChart");
+            if (ctxTpk) {
+                if (tpkDaerahChartInstance) tpkDaerahChartInstance.destroy();
+                tpkDaerahChartInstance = new Chart(ctxTpk, {
+                    type: "bar",
+                    data: {
+                        labels: chartTpkList.map(d => d.namaDaerah.replace(/^Kabupaten\s+/i, "Kab. ")),
+                        datasets: [
+                            {
+                                label: "TPK Gabungan (%)",
+                                data: chartTpkList.map(d => Number(d.tpkGabungan || 0)),
+                                backgroundColor: chartTpkList.map(d => Number(d.tpkGabungan || 0) < 35 ? "#C85A53" : "#0284C7"),
+                                borderRadius: 6
+                            },
+                            {
+                                label: "TPK Hotel Berbintang (%)",
+                                data: chartTpkList.map(d => Number(d.tpkBintang || 0)),
+                                backgroundColor: "#7DD3FC",
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+                        },
+                        scales: { y: { beginAtZero: true, max: 85 } }
+                    }
+                });
+            }
+        }
+
+        function openAdminPariwisataShortcut() {
+            openAdminModal();
+            if (isAdminAuthenticated) {
+                switchAdminTab("adm-tab6");
+            }
+        }
+
         function renderHeaderLogo() {
             const imgEl = document.getElementById("header-logo-img");
             const fallbackEl = document.getElementById("header-logo-fallback");
@@ -1960,6 +2439,7 @@
             renderTab2();
             renderTab3();
             renderTab4();
+            renderTab5();
         }
 
         // =========================================================
@@ -2019,6 +2499,7 @@
                 logoUrlInput.value = appState.headerLogo && !appState.headerLogo.startsWith("data:") ? appState.headerLogo : "";
                 renderAdminHeaderLogoPreview(appState.headerLogo || "");
             }
+            renderAdminPariwisataLists();
             updateAdminStorageDiagnostic();
         }
 
@@ -2026,7 +2507,7 @@
             document.querySelectorAll(".admin-section").forEach(el => el.classList.add("hidden"));
             document.getElementById(subId).classList.remove("hidden");
 
-            ["adm-tab1", "adm-tab2", "adm-tab3", "adm-tab4", "adm-tab5"].forEach(id => {
+            ["adm-tab1", "adm-tab2", "adm-tab3", "adm-tab4", "adm-tab6", "adm-tab5"].forEach(id => {
                 const btn = document.getElementById("btn-" + id);
                 if (btn) {
                     btn.className = id === subId
@@ -2036,8 +2517,9 @@
             });
 
             const selectorWrap = document.getElementById("admin-pemda-selector-wrap");
-            selectorWrap.style.display = subId === "adm-tab5" ? "none" : "flex";
-            if (subId === "adm-tab5") {
+            const hidePemdaBar = (subId === "adm-tab5" || subId === "adm-tab6");
+            selectorWrap.style.display = hidePemdaBar ? "none" : "flex";
+            if (hidePemdaBar) {
                 document.getElementById("admin-new-pemda-bar").classList.add("hidden");
                 document.getElementById("admin-delete-pemda-bar").classList.add("hidden");
             }
@@ -2329,6 +2811,102 @@
             wrap.appendChild(row);
         }
 
+        function renderAdminPariwisataLists() {
+            const twWrap = document.getElementById("adm-par-triwulan-list");
+            if (twWrap) {
+                twWrap.innerHTML = "";
+                (appState.pariwisataTriwulan || []).forEach(tw => addAdminTriwulanRow(tw.periode, tw.wisman, tw.wisnus));
+            }
+            const tpkWrap = document.getElementById("adm-par-tpk-list");
+            if (tpkWrap) {
+                tpkWrap.innerHTML = "";
+                (appState.pariwisataTpkDaerah || []).forEach(d => addAdminTpkDaerahRow(d.wilayahId, d.namaDaerah, d.tpkGabungan, d.tpkBintang, d.wisnusTriwulan));
+            }
+            const evWrap = document.getElementById("adm-par-evaluasi-list");
+            if (evWrap) {
+                evWrap.innerHTML = "";
+                (appState.pariwisataEvaluasi || []).forEach(ev => addAdminEvaluasiPariwisataRow(ev.wilayahId, ev.namaDaerah, ev.permasalahan, ev.sebab, ev.rekomendasi));
+            }
+        }
+
+        function addAdminTriwulanRow(periode = "", wisman = 0, wisnus = 0) {
+            const wrap = document.getElementById("adm-par-triwulan-list");
+            if (!wrap) return;
+            const row = document.createElement("div");
+            row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-sky-200 adm-par-tw-row";
+            row.innerHTML = `
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Periode (misal: Triwulan IV 2026)" value="${periode}" class="adm-par-tw-periode sm:col-span-4 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold">
+                <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Jumlah Wisman" value="${wisman}" class="adm-par-tw-wisman sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">
+                <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Jumlah Wisnus" value="${wisnus}" class="adm-par-tw-wisnus sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">
+                <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="sm:col-span-2 text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2.5 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer">Hapus</button>
+            `;
+            wrap.appendChild(row);
+        }
+
+        function addAdminTpkDaerahRow(wilayahId = "BDG", namaDaerah = "", tpkGabungan = 0, tpkBintang = 0, wisnusTriwulan = 0) {
+            const wrap = document.getElementById("adm-par-tpk-list");
+            if (!wrap) return;
+            const row = document.createElement("div");
+            row.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-slate-200 adm-par-tpk-row";
+            row.innerHTML = `
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Kode (BDG/DPS/...)" value="${wilayahId}" class="adm-par-tpk-id sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs font-bold uppercase">
+                <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Nama Kabupaten/Kota" value="${namaDaerah}" class="adm-par-tpk-nama sm:col-span-3 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                <input type="number" step="0.01" oninput="autoSaveDraftFromForm()" placeholder="TPK Gab (%)" value="${tpkGabungan}" title="TPK Gabungan (%)" class="adm-par-tpk-gab sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
+                <input type="number" step="0.01" oninput="autoSaveDraftFromForm()" placeholder="TPK Bintang (%)" value="${tpkBintang}" title="TPK Hotel Berbintang (%)" class="adm-par-tpk-bin sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
+                <input type="number" oninput="autoSaveDraftFromForm()" placeholder="Wisnus Triwulan" value="${wisnusTriwulan}" title="Jumlah Wisnus Triwulan" class="adm-par-tpk-wis sm:col-span-2 border border-slate-300 rounded-md px-2 py-1.5 text-xs">
+                <button type="button" onclick="this.parentElement.remove(); autoSaveDraftFromForm();" class="sm:col-span-1 text-xs font-bold text-[#C85A53] hover:bg-red-50 px-2 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer">X</button>
+            `;
+            wrap.appendChild(row);
+        }
+
+        function addAdminEvaluasiPariwisataRow(wilayahId = "JBR", namaDaerah = "Kabupaten Jembrana", permasalahan = "", sebab = "", rekomendasi = "") {
+            const wrap = document.getElementById("adm-par-evaluasi-list");
+            if (!wrap) return;
+            const pemdaOptions = (appState.pemdaList || []).map(p => {
+                const cleanName = p.nama.replace(/^Pemerintah\s+/i, "");
+                return `<option value="${p.id}" data-nama="${cleanName}" ${p.id === wilayahId ? "selected" : ""}>${cleanName} (${p.id})</option>`;
+            }).join("");
+
+            const row = document.createElement("div");
+            row.className = "bg-white p-3.5 rounded-xl border border-[#F5D0CD] space-y-2.5 adm-par-ev-row shadow-2xs";
+            row.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 flex-grow">
+                        <label class="text-[11px] font-bold text-slate-600">Pilih Daerah:</label>
+                        <select onchange="syncEvaluasiDaerahName(this); autoSaveDraftFromForm();" class="adm-par-ev-id bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                            ${pemdaOptions}
+                            <option value="ALL" data-nama="Seluruh Wilayah Bali" ${wilayahId === "ALL" ? "selected" : ""}>Seluruh Wilayah Bali (ALL)</option>
+                        </select>
+                        <input type="text" oninput="autoSaveDraftFromForm()" placeholder="Label Nama Daerah..." value="${namaDaerah}" class="adm-par-ev-nama flex-grow border border-slate-300 rounded-md px-2.5 py-1.5 text-xs font-semibold">
+                    </div>
+                    <button type="button" onclick="this.closest('.adm-par-ev-row').remove(); autoSaveDraftFromForm();" class="text-xs font-bold text-[#C85A53] hover:bg-red-50 px-3 py-1.5 rounded-md border border-[#F5D0CD] cursor-pointer shrink-0">Hapus Poin</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase text-[#B84A43] mb-1">Permasalahan</label>
+                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Uraian permasalahan pariwisata daerah..." class="adm-par-ev-masalah w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${permasalahan}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase text-amber-700 mb-1">Akar Sebab</label>
+                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Penyebab utama permasalahan..." class="adm-par-ev-sebab w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${sebab}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase text-[#0284C7] mb-1">Rekomendasi Pengawasan</label>
+                        <textarea rows="3" oninput="autoSaveDraftFromForm()" placeholder="Rekomendasi perbaikan & pengawasan..." class="adm-par-ev-rekom w-full border border-slate-300 rounded-md px-2.5 py-1.5 text-xs">${rekomendasi}</textarea>
+                    </div>
+                </div>
+            `;
+            wrap.appendChild(row);
+        }
+
+        function syncEvaluasiDaerahName(selectEl) {
+            const opt = selectEl.options[selectEl.selectedIndex];
+            const namaInput = selectEl.parentElement.querySelector(".adm-par-ev-nama");
+            if (opt && namaInput) {
+                namaInput.value = opt.getAttribute("data-nama") || opt.textContent;
+            }
+        }
+
         function autoSaveDraftFromForm() {
             clearTimeout(autoSaveTimer);
             autoSaveTimer = setTimeout(() => {
@@ -2395,6 +2973,35 @@
                 judul: r.querySelector(".adm-isu-judul").value.trim(),
                 deskripsi: r.querySelector(".adm-isu-desc").value.trim()
             })).filter(i => i.judul);
+
+            const twRows = document.querySelectorAll(".adm-par-tw-row");
+            if (twRows.length) {
+                appState.pariwisataTriwulan = Array.from(twRows).map(r => ({
+                    periode: r.querySelector(".adm-par-tw-periode").value.trim(),
+                    wisman: parseInt(r.querySelector(".adm-par-tw-wisman").value, 10) || 0,
+                    wisnus: parseInt(r.querySelector(".adm-par-tw-wisnus").value, 10) || 0
+                })).filter(t => t.periode);
+            }
+
+            const tpkRows = document.querySelectorAll(".adm-par-tpk-row");
+            if (tpkRows.length) {
+                appState.pariwisataTpkDaerah = Array.from(tpkRows).map(r => ({
+                    wilayahId: r.querySelector(".adm-par-tpk-id").value.trim().toUpperCase(),
+                    namaDaerah: r.querySelector(".adm-par-tpk-nama").value.trim(),
+                    tpkGabungan: parseFloat(r.querySelector(".adm-par-tpk-gab").value) || 0,
+                    tpkBintang: parseFloat(r.querySelector(".adm-par-tpk-bin").value) || 0,
+                    wisnusTriwulan: parseInt(r.querySelector(".adm-par-tpk-wis").value, 10) || 0
+                })).filter(d => d.namaDaerah);
+            }
+
+            const evRows = document.querySelectorAll(".adm-par-ev-row");
+            appState.pariwisataEvaluasi = Array.from(evRows).map(r => ({
+                wilayahId: r.querySelector(".adm-par-ev-id").value.trim(),
+                namaDaerah: r.querySelector(".adm-par-ev-nama").value.trim() || "Wilayah Bali",
+                permasalahan: r.querySelector(".adm-par-ev-masalah").value.trim(),
+                sebab: r.querySelector(".adm-par-ev-sebab").value.trim(),
+                rekomendasi: r.querySelector(".adm-par-ev-rekom").value.trim()
+            })).filter(e => e.permasalahan || e.sebab || e.rekomendasi);
 
             const saved = await saveDashboardStorage(appState);
             if (p) { await syncPemdaPutToCloudflare(p); }
@@ -2486,8 +3093,14 @@
                 "table-makro",
                 "table-apbd",
                 "isu-strategis-grid",
+                "table-pariwisata-triwulan",
+                "table-tpk-daerah",
+                "pariwisata-evaluasi-grid",
                 "adm-bumd-list",
-                "adm-isu-list"
+                "adm-isu-list",
+                "adm-par-triwulan-list",
+                "adm-par-tpk-list",
+                "adm-par-evaluasi-list"
             ];
             clearIds.forEach(cid => {
                 const el = clonedDoc.querySelector("#" + cid);
